@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<!-- Illustrative JaCoCo XML report for the gate demo (86.5% line coverage). -->
+<report name="app">
+  <sessioninfo id="demo-session" start="1797667200000" dump="1797667860000"/>
+  <package name="com/debk007/template/presentation">
+    <counter type="INSTRUCTION" missed="21" covered="179"/>
+    <counter type="BRANCH" missed="4" covered="16"/>
+    <counter type="LINE" missed="6" covered="34"/>
+    <counter type="METHOD" missed="1" covered="13"/>
+    <counter type="CLASS" missed="0" covered="3"/>
+  </package>
+  <package name="com/debk007/template/data">
+    <counter type="INSTRUCTION" missed="14" covered="146"/>
+    <counter type="BRANCH" missed="3" covered="9"/>
+    <counter type="LINE" missed="5" covered="27"/>
+    <counter type="METHOD" missed="1" covered="11"/>
+    <counter type="CLASS" missed="0" covered="2"/>
+  </package>
+  <package name="com/debk007/template/di">
+    <counter type="INSTRUCTION" missed="6" covered="24"/>
+    <counter type="BRANCH" missed="2" covered="2"/>
+    <counter type="LINE" missed="2" covered="5"/>
+    <counter type="METHOD" missed="1" covered="3"/>
+    <counter type="CLASS" missed="0" covered="1"/>
+  </package>
+  <counter type="INSTRUCTION" missed="41" covered="349"/>
+  <counter type="BRANCH" missed="9" covered="27"/>
+  <counter type="LINE" missed="13" covered="84"/>
+  <counter type="METHOD" missed="3" covered="27"/>
+  <counter type="CLASS" missed="0" covered="6"/>
+</report>

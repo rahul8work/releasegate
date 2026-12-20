@@ -1,0 +1,16 @@
+# Illustrative R8/ProGuard mapping file for the ReleaseGate demo.
+# com.android.tools.r8.mapping version 2.2
+com.debk007.template.MainActivity -> a.a:
+    android.os.Bundle onCreate(android.os.Bundle) -> a
+com.debk007.template.MyApplication -> a.b:
+    void <init>() -> <init>
+    void onCreate() -> a
+com.debk007.template.data.remote.PostDto -> a.c:
+    java.lang.String userId -> a
+    java.lang.String id -> b
+    java.lang.String title -> c
+    java.lang.String body -> d
+com.debk007.template.data.PostRepository -> a.d:
+    java.util.List getPosts(kotlin.coroutines.Continuation) -> a
+com.debk007.template.presentation.MainViewModel -> a.e:
+    void loadPosts() -> a

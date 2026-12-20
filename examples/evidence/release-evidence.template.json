@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "approver": "release-manager@example.com",
+  "approved_at": "REPLACE_WITH_ISO8601_UTC_WITHIN_approval_max_age_hours",
+  "track": "production",
+  "artifact_sha256": [
+    "REPLACE_WITH_SHA256_OF_ARTIFACT"
+  ],
+  "ticket": "REL-2026-0042",
+  "smoke_tests": {
+    "passed": true,
+    "performed_at": "REPLACE_WITH_ISO8601_UTC_WITHIN_approval_max_age_hours",
+    "by": "qa-oncall@example.com",
+    "notes": "Cold start, login, list load, crash-free smoke on a physical device and an emulator."
+  },
+  "rollback_plan": "Halt the staged rollout in Play Console, keep the previous production version (versionCode N-1) on the track, and disable the new remote feature flag via the kill switch."
+}

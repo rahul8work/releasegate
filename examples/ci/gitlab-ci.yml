@@ -1,0 +1,84 @@
+# ReleaseGate example for GitLab CI/CD.
+#
+# The gate runs in a lightweight Python job that consumes the AAB/APK and
+# evidence artifacts produced by the build job. Replace image names, artifact
+# paths and evidence commands with your project's.
+
+stages:
+  - build
+  - gate
+
+variables:
+  RELEASEGATE_REF: "v1.0.0"   # pin the ReleaseGate tool version
+  ANDROID_ARTIFACT: "app/build/outputs/bundle/release/app-release.aab"
+
+# Clone the gate tool once and keep it for the gate job (or vendor it in tools/releasegate).
+fetch-releasegate:
+  stage: build
+  image: alpine/git:2.47.2
+  script:
+    - git clone --depth 1 --branch "$RELEASEGATE_REF" https://github.com/your-org/releasegate.git releasegate-tool
+  artifacts:
+    paths:
+      - releasegate-tool/
+    expire_in: 1 day
+
+build-release:
+  stage: build
+  image: ghcr.io/cirruslabs/android-sdk:35   # illustrative Android build image; use your own
+  script:
+    - ./gradlew --no-daemon :app:bundleRelease :app:testReleaseUnitTest
+    # Signing is assumed to be configured via Gradle properties / CI variables.
+  artifacts:
+    paths:
+      - app/build/outputs/bundle/release/*.aab
+      - app/build/test-results/testReleaseUnitTest/*.xml
+      - app/build/outputs/mapping/release/mapping.txt
+    reports:
+      junit: app/build/test-results/testReleaseUnitTest/*.xml
+    expire_in: 1 week
+
+release-gate:
+  stage: gate
+  image: python:3.12-slim
+  needs:
+    - job: build-release
+      artifacts: true
+    - job: fetch-releasegate
+      artifacts: true
+  variables:
+    RG_PROJECT: "."
+    RG_ARTIFACT: "app/build/outputs/bundle/release/app-release.aab"
+    RG_POLICY: "releasegate.toml"
+    RG_TEST_REPORT: "app/build/test-results/testReleaseUnitTest/*.xml"
+    RG_MAPPING: "app/build/outputs/mapping/release/mapping.txt"
+    # Optional: RG_COVERAGE_XML, RG_RELEASE_EVIDENCE, RG_TRACK, RG_FAIL_ON_WARNINGS
+  script:
+    # ReleaseGate uses only the Python standard library; no pip install required.
+    - |
+      set +e
+      python3 releasegate-tool/releasegate check \
+        --project "$RG_PROJECT" \
+        --policy "$RG_POLICY" \
+        --artifact "$RG_ARTIFACT" \
+        --test-report "$RG_TEST_REPORT" \
+        --mapping "$RG_MAPPING" \
+        --track "${RG_TRACK:-production}" \
+        --format json --output release-gate.json
+      RG_CODE=$?
+      set -e
+      python3 releasegate-tool/releasegate check \
+        --project "$RG_PROJECT" --policy "$RG_POLICY" --artifact "$RG_ARTIFACT" \
+        --test-report "$RG_TEST_REPORT" --mapping "$RG_MAPPING" \
+        --track "${RG_TRACK:-production}" \
+        --format markdown --output release-gate.md || true
+      echo "ReleaseGate exit code: $RG_CODE"
+      exit "$RG_CODE"
+  artifacts:
+    when: always
+    paths:
+      - release-gate.json
+      - release-gate.md
+    expire_in: 30 days
+  # GitLab shows a red pipeline when the gate exits 1 (BLOCKED) and fails with a
+  # job error when exit code is 2 (policy/usage/tool error).

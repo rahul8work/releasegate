@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+.pytest_cache/
+
+# Local artifacts / environments
+.DS_Store
+local.properties
+.env
+.env.*
+!.env.example
+
+# Tool caches / temporary files
+.coverage
+.coverage.*
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+.tox/
+.nox/
+*.log
+*.tmp
+*.bak
+*.swp
+*~
+
+# Gradle build output inside the checked-in upstream sample (sources are kept)
+examples/upstream-sample/**/build/
+examples/upstream-sample/.gradle/
+examples/upstream-sample/.kotlin/
+examples/upstream-sample/local.properties

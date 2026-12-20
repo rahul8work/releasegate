@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="release-evidence-example" tests="12" failures="0" errors="0" skipped="1" time="1.284">
+  <testsuite name="com.debk007.template.presentation.MainViewModelTest" tests="7" failures="0" errors="0" skipped="0" time="0.612">
+    <testcase classname="com.debk007.template.presentation.MainViewModelTest" name="loadsPostsOnInit" time="0.112"/>
+    <testcase classname="com.debk007.template.presentation.MainViewModelTest" name="exposesLoadingState" time="0.043"/>
+    <testcase classname="com.debk007.template.presentation.MainViewModelTest" name="handlesEmptyResponse" time="0.038"/>
+    <testcase classname="com.debk007.template.presentation.MainViewModelTest" name="handlesNetworkFailure" time="0.051"/>
+    <testcase classname="com.debk007.template.presentation.MainViewModelTest" name="retriesAfterFailure" time="0.067"/>
+    <testcase classname="com.debk007.template.presentation.MainViewModelTest" name="formatsPostTitle" time="0.021"/>
+    <testcase classname="com.debk007.template.presentation.MainViewModelTest" name="selectsPostById" time="0.030"/>
+  </testsuite>
+  <testsuite name="com.debk007.template.data.PostRepositoryTest" tests="5" failures="0" errors="0" skipped="1" time="0.672">
+    <testcase classname="com.debk007.template.data.PostRepositoryTest" name="parsesPostsJson" time="0.240"/>
+    <testcase classname="com.debk007.template.data.PostRepositoryTest" name="mapsDtoToDomain" time="0.097"/>
+    <testcase classname="com.debk007.template.data.PostRepositoryTest" name="returnsCachedPosts" time="0.115"/>
+    <testcase classname="com.debk007.template.data.PostRepositoryTest" name="handlesHttpError" time="0.220"/>
+    <testcase classname="com.debk007.template.data.PostRepositoryTest" name="offlineCacheExperiment" time="0.000">
+      <skipped message="Tracked experiment, not part of this release"/>
+    </testcase>
+  </testsuite>
+</testsuites>

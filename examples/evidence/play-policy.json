@@ -1,0 +1,110 @@
+{
+  "schema": 1,
+  "reviewed_at": "2026-12-19",
+  "app_type": "app",
+  "target_audience": "general",
+  "has_user_sign_in": false,
+  "dex_optimization": {
+    "dex_size_mb": 24.36,
+    "obfuscation_percent": 31.0,
+    "optimization_percent": 28.0,
+    "shrinking_percent": 26.0,
+    "source": "Play Console App Bundle Explorer (illustrative demo values)"
+  },
+  "vitals": {
+    "user_perceived_crash_rate_percent": 0.41,
+    "user_perceived_anr_rate_percent": 0.09,
+    "excessive_partial_wake_lock_rate_percent": 1.6,
+    "observed_over_days": 7
+  },
+  "memory_usage": [
+    {
+      "app_state": "foreground",
+      "ram_tier_gb": 4,
+      "anonymous_rss_plus_swap_p90_mb": 1280.0
+    },
+    {
+      "app_state": "background",
+      "ram_tier_gb": 4,
+      "anonymous_rss_plus_swap_p90_mb": 640.0,
+      "bitmap_p90_mb": 120.0
+    },
+    {
+      "app_state": "cached",
+      "bitmap_p90_mb": 180.0
+    }
+  ],
+  "data_safety": {
+    "completed": true,
+    "privacy_policy_url": "https://example.com/releasegate-demo-privacy",
+    "contains_ads": false,
+    "account_deletion_in_app": false
+  },
+  "attestations": {
+    "restricted_content": {
+      "compliant": true,
+      "owner": "policy-owner@example.com",
+      "reviewed_at": "2026-12-01"
+    },
+    "impersonation": {
+      "compliant": true,
+      "owner": "policy-owner@example.com",
+      "reviewed_at": "2026-12-01"
+    },
+    "intellectual_property": {
+      "compliant": true,
+      "owner": "policy-owner@example.com",
+      "reviewed_at": "2026-12-01"
+    },
+    "user_data_privacy": {
+      "compliant": true,
+      "owner": "policy-owner@example.com",
+      "reviewed_at": "2026-12-01"
+    },
+    "permissions_sensitive_apis": {
+      "compliant": true,
+      "owner": "policy-owner@example.com",
+      "reviewed_at": "2026-12-01"
+    },
+    "device_network_abuse": {
+      "compliant": true,
+      "owner": "policy-owner@example.com",
+      "reviewed_at": "2026-12-01"
+    },
+    "deceptive_behavior_misrepresentation": {
+      "compliant": true,
+      "owner": "policy-owner@example.com",
+      "reviewed_at": "2026-12-01"
+    },
+    "sdk_requirements": {
+      "compliant": true,
+      "owner": "policy-owner@example.com",
+      "reviewed_at": "2026-12-01"
+    },
+    "payments_subscriptions": {
+      "compliant": true,
+      "owner": "policy-owner@example.com",
+      "reviewed_at": "2026-12-01"
+    },
+    "ads": {
+      "compliant": true,
+      "owner": "policy-owner@example.com",
+      "reviewed_at": "2026-12-01"
+    },
+    "store_listing_metadata_content_ratings": {
+      "compliant": true,
+      "owner": "policy-owner@example.com",
+      "reviewed_at": "2026-12-01"
+    },
+    "spam_functionality_ux": {
+      "compliant": true,
+      "owner": "policy-owner@example.com",
+      "reviewed_at": "2026-12-01"
+    },
+    "malware_unwanted_software_ad_fraud": {
+      "compliant": true,
+      "owner": "policy-owner@example.com",
+      "reviewed_at": "2026-12-01"
+    }
+  }
+}

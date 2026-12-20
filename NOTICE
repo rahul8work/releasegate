@@ -1,0 +1,10 @@
+ReleaseGate
+Copyright 2026 ReleaseGate contributors
+
+This product is licensed under the Apache License, Version 2.0.
+See the LICENSE file for the full license text.
+
+Third-party notice:
+The verification sample under examples/upstream-sample is
+its-me-debk007/kotlin-android-mvvm-template, distributed under the MIT
+License. See examples/upstream-sample/LICENSE.

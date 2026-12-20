@@ -1,0 +1,313 @@
+{
+  "tool": {
+    "name": "ReleaseGate",
+    "version": "1.0.0"
+  },
+  "project_path": "examples/upstream-sample",
+  "project": {
+    "name": "Kotlin Android Tempate",
+    "is_android_project": true,
+    "kind": "native-android",
+    "kind_label": "Native Android",
+    "languages": [
+      "Kotlin"
+    ],
+    "stack": [
+      "Jetpack Compose",
+      "Hilt",
+      "KSP",
+      "Retrofit",
+      "Kotlinx Serialization",
+      "Coil",
+      "Navigation",
+      "Material 3",
+      "Coroutines",
+      "Detekt"
+    ],
+    "agp_version": "9.5.1",
+    "kotlin_version": "2.4.21",
+    "gradle_wrapper": {
+      "version": "9.9.0",
+      "pinned": true,
+      "issues": []
+    },
+    "app_modules": [
+      {
+        "path": ":app",
+        "directory": "app",
+        "type": "app",
+        "plugins": [
+          "com.android.application",
+          "com.google.dagger.hilt.android",
+          "com.google.devtools.ksp",
+          "org.jetbrains.kotlin.plugin.compose",
+          "org.jetbrains.kotlin.plugin.serialization",
+          "io.gitlab.arturbosch.detekt"
+        ],
+        "namespace": "com.debk007.template",
+        "compile_sdk": 37,
+        "application_id": "com.debk007.template",
+        "min_sdk": 24,
+        "target_sdk": 36,
+        "version_code": 1,
+        "version_name": "1.0",
+        "flavors": [],
+        "flavor_dimensions": [],
+        "build_types": [
+          "release"
+        ],
+        "signing_configs": [],
+        "release": {
+          "resolved": true,
+          "present": true,
+          "minify": false,
+          "debuggable": false,
+          "shrink_resources": false,
+          "uses_debug_signing": false,
+          "signing_config": null
+        },
+        "compose": true,
+        "dependencies_count": 25,
+        "notes": []
+      }
+    ],
+    "library_modules": [],
+    "other_modules": [],
+    "tests": {
+      "unit_files": 1,
+      "instrumented_files": 1,
+      "frameworks": [
+        "JUnit 4",
+        "Espresso",
+        "Compose UI Test"
+      ]
+    },
+    "baseline_profile_configured": false,
+    "baseline_profile_evidence": [],
+    "ci_files": [
+      ".github/workflows/build_apk.yml"
+    ],
+    "uses_webview": false,
+    "has_native_code": false,
+    "native_code_evidence": [],
+    "source_manifests": [
+      "app/src/main/AndroidManifest.xml"
+    ],
+    "source_permissions": [
+      "android.permission.INTERNET",
+      "android.permission.ACCESS_NETWORK_STATE",
+      "android.permission.POST_NOTIFICATIONS"
+    ],
+    "source_trackers": {},
+    "edge_to_edge": {
+      "opt_out": [],
+      "signals": [],
+      "values_xml_scanned": 3,
+      "layout_xml_scanned": 0,
+      "main_code_files_scanned": 17
+    },
+    "sign_in": {
+      "auth_signals": [],
+      "restore_credentials_signals": [],
+      "block_store_signals": []
+    },
+    "main_source_files": 17,
+    "layout_files": 0,
+    "notes": []
+  },
+  "project_detected": true,
+  "concept": {
+    "insights": [
+      "Project concept: Native Android · Kotlin (minSdk 24, targetSdk 36, compileSdk 37) · 1 app module, 0 library/feature modules.",
+      "Detected stack: Jetpack Compose, Hilt, KSP, Retrofit, Kotlinx Serialization, Coil, Navigation, Material 3….",
+      "Toolchain: AGP 9.5.1, Kotlin 2.4.21, Gradle wrapper 9.9.0; CI detected in .github/workflows/build_apk.yml.",
+      "Release build type in :app: R8/minification disabled, debuggable=false, shrinkResources=false. Unminified release bytecode is easy to inspect and larger than necessary.",
+      "No release signingConfig is declared in source; signing is expected from an external CI step (the packaged artifact must still be signed and verified).",
+      "Edge-to-edge concept: no edge-to-edge/window-insets handling signals were found in main sources or resource XML; a targetSdk 35+ app will draw content under system bars unless handled elsewhere.",
+      "No app-specific baseline profile was found in source; Compose/Flutter startup paths rely only on library profiles.",
+      "Test concept: 1 unit test file(s), 1 instrumented test file(s) (JUnit 4, Espresso, Compose UI Test).",
+      "Source manifest declares permissions: android.permission.INTERNET, android.permission.ACCESS_NETWORK_STATE, android.permission.POST_NOTIFICATIONS.",
+      "Artifact concept — upstream-release-signed.aab: AAB native-android (Jetpack Compose) · 8.8 MiB · 4 native lib(s) across arm64-v8a, armeabi-v7a, x86, x86_64.",
+      "Native library concept: all packaged .so files are 16 KB page-size aligned (minimum LOAD p_align 16384).",
+      "Performance concept: a baseline profile is packaged in the artifact."
+    ]
+  },
+  "artifacts": [
+    {
+      "path": "examples/artifacts/upstream-release-signed.aab",
+      "type": "aab",
+      "size_bytes": 9261703,
+      "size_mb": 8.83,
+      "sha256": "fc4c86dff41a1475b20cb2ce37f4975c08934e74d0573aae5d8986980f815e87",
+      "package": "com.debk007.template",
+      "version_code": 1,
+      "version_name": "1.0",
+      "min_sdk": 24,
+      "target_sdk": 36,
+      "compile_sdk": 37,
+      "framework": "native-android",
+      "compose": true,
+      "abis": [
+        "arm64-v8a",
+        "armeabi-v7a",
+        "x86",
+        "x86_64"
+      ],
+      "native_libs_count": 4,
+      "dex_file_count": 2,
+      "dex_size_mb": 24.36,
+      "class_count": 17543,
+      "trackers": {},
+      "baseline_profile_packaged": true,
+      "feature_modules": [],
+      "signing": {
+        "present": true,
+        "verified": true,
+        "verification_tool": "jarsigner",
+        "verification_error": null,
+        "schemes": [
+          "jar"
+        ],
+        "certs": [
+          {
+            "subject": "C=US, ST=Demo, L=Demo, O=ReleaseGate, OU=Release Engineering, CN=ReleaseGate Demo",
+            "sha256": "6680b36e3a4a78942cd0e3f872b43b3866c8b6d2ac4cfc5f94ed90f53bca7f0f",
+            "sha1": "12fc6cf1b40f1218f71156978fdb40223904e1dc",
+            "issuer": "C=US, ST=Demo, L=Demo, O=ReleaseGate, OU=Release Engineering, CN=ReleaseGate Demo",
+            "not_before": "2026-12-18T18:18:42Z",
+            "not_after": "2054-05-05T18:18:42Z",
+            "is_debug": false
+          }
+        ],
+        "v1_entries": [
+          "META-INF/RELEASE-.RSA"
+        ],
+        "notes": []
+      },
+      "modules": [
+        "base"
+      ],
+      "entries_count": 174,
+      "dex_files": [
+        "base/dex/classes.dex",
+        "base/dex/classes2.dex"
+      ],
+      "method_count": 129887,
+      "string_count": 140760,
+      "dex_parse_errors": [],
+      "app_class_count": 114,
+      "app_class_samples": [
+        "Lcom/debk007/template/presentation/screen/HomeKt$$ExternalSyntheticLambda0;",
+        "Lcom/debk007/template/presentation/screen/HomeKt;",
+        "Lcom/debk007/template/BuildConfig;",
+        "Lcom/debk007/template/ComposableSingletons$MainActivityKt$$ExternalSyntheticLambda0;",
+        "Lcom/debk007/template/ComposableSingletons$MainActivityKt$$ExternalSyntheticLambda1;",
+        "Lcom/debk007/template/ComposableSingletons$MainActivityKt$$ExternalSyntheticLambda2;",
+        "Lcom/debk007/template/ComposableSingletons$MainActivityKt;",
+        "Lcom/debk007/template/MyApplication_HiltComponents$ActivityC$Builder;"
+      ],
+      "native_libs": [
+        {
+          "module": "base",
+          "abi": "arm64-v8a",
+          "name": "libandroidx.graphics.path.so",
+          "entry": "base/lib/arm64-v8a/libandroidx.graphics.path.so",
+          "size": 10096,
+          "stored": false,
+          "zip_aligned_16k": null,
+          "elf_class": 2,
+          "min_load_align": 16384,
+          "load_aligns": [
+            16384,
+            16384,
+            16384
+          ],
+          "elf_ok": true,
+          "zip_ok": null,
+          "aligned": true
+        },
+        {
+          "module": "base",
+          "abi": "armeabi-v7a",
+          "name": "libandroidx.graphics.path.so",
+          "entry": "base/lib/armeabi-v7a/libandroidx.graphics.path.so",
+          "size": 7252,
+          "stored": false,
+          "zip_aligned_16k": null,
+          "elf_class": 1,
+          "min_load_align": 16384,
+          "load_aligns": [
+            16384,
+            16384,
+            16384
+          ],
+          "elf_ok": true,
+          "zip_ok": null,
+          "aligned": true
+        },
+        {
+          "module": "base",
+          "abi": "x86",
+          "name": "libandroidx.graphics.path.so",
+          "entry": "base/lib/x86/libandroidx.graphics.path.so",
+          "size": 9284,
+          "stored": false,
+          "zip_aligned_16k": null,
+          "elf_class": 1,
+          "min_load_align": 16384,
+          "load_aligns": [
+            16384,
+            16384,
+            16384
+          ],
+          "elf_ok": true,
+          "zip_ok": null,
+          "aligned": true
+        },
+        {
+          "module": "base",
+          "abi": "x86_64",
+          "name": "libandroidx.graphics.path.so",
+          "entry": "base/lib/x86_64/libandroidx.graphics.path.so",
+          "size": 10760,
+          "stored": false,
+          "zip_aligned_16k": null,
+          "elf_class": 2,
+          "min_load_align": 16384,
+          "load_aligns": [
+            16384,
+            16384,
+            16384
+          ],
+          "elf_ok": true,
+          "zip_ok": null,
+          "aligned": true
+        }
+      ],
+      "debug_libs": {},
+      "prohibited_files": [],
+      "secrets": [],
+      "secret_count": 0,
+      "http_urls": [
+        {
+          "url": "http://www.w3.org/2000/svg",
+          "source": "base/dex/classes.dex"
+        },
+        {
+          "url": "http://ns.adobe.com/xap/1.0/\u0000",
+          "source": "base/dex/classes2.dex"
+        },
+        {
+          "url": "http://schemas.android.com/apk/res/android",
+          "source": "base/dex/classes2.dex"
+        }
+      ],
+      "http_url_count": 3,
+      "placeholders": [],
+      "placeholder_count": 0,
+      "scanned_text_files": 5,
+      "inspection_notes": [],
+      "readable": true
+    }
+  ]
+}

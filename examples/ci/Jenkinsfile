@@ -1,0 +1,74 @@
+// ReleaseGate example for Jenkins declarative pipelines.
+// Assumes the Android SDK and JDK 21 are configured on the agent and that the
+// ReleaseGate tool is vendored at tools/releasegate (or cloned in a stage).
+
+pipeline {
+    agent any
+
+    parameters {
+        choice(name: 'TRACK', choices: ['production', 'beta', 'alpha', 'internal'], description: 'Distribution track')
+        booleanParam(name: 'SOURCE_ONLY', defaultValue: false, description: 'Run source-only audit (no artifact)')
+    }
+
+    environment {
+        ANDROID_HOME     = credentials('android-sdk-home')   // or set on the agent
+        JAVA_HOME        = tool('jdk-21')
+        RG               = 'python3 tools/releasegate/releasegate'
+        AAB              = 'app/build/outputs/bundle/release/app-release.aab'
+    }
+
+    stages {
+        stage('Checkout') {
+            steps {
+                checkout scm
+                // If ReleaseGate is not vendored in this repository:
+                // sh 'git clone --depth 1 --branch v1.0.0 https://github.com/your-org/releasegate.git tools/releasegate'
+            }
+        }
+
+        stage('Build and test') {
+            when { expression { !params.SOURCE_ONLY } }
+            steps {
+                sh './gradlew --no-daemon :app:bundleRelease :app:testReleaseUnitTest'
+            }
+        }
+
+        stage('ReleaseGate') {
+            steps {
+                script {
+                    def gateArgs = [
+                        "--project .",
+                        "--policy releasegate.toml",
+                        "--track ${params.TRACK}",
+                    ]
+                    if (params.SOURCE_ONLY) {
+                        gateArgs += "--source-only"
+                    } else {
+                        gateArgs += "--artifact ${env.AAB}"
+                        gateArgs += "--test-report 'app/build/test-results/testReleaseUnitTest/*.xml'"
+                        // gateArgs += "--coverage-xml app/build/reports/jacoco/testReleaseUnitTest/testReleaseUnitTest.xml"
+                        // gateArgs += "--mapping app/build/outputs/mapping/release/mapping.txt"
+                        // gateArgs += "--release-evidence release-evidence.json"
+                    }
+                    def code = sh(
+                        script: "${env.RG} check ${gateArgs.join(' ')} --format console --no-color | tee release-gate.txt; exit \${PIPESTATUS[0]}",
+                        returnStatus: true
+                    )
+                    // Always produce machine-readable reports for archiving, even when blocked.
+                    sh "${env.RG} check ${gateArgs.join(' ')} --format json --output release-gate.json || true"
+                    sh "${env.RG} check ${gateArgs.join(' ')} --format markdown --output release-gate.md || true"
+                    if (code == 1) {
+                        error('ReleaseGate BLOCKED the release (exit 1). See release-gate.md / release-gate.json.')
+                    } else if (code != 0) {
+                        error("ReleaseGate failed to run (exit ${code}). This is a policy/usage/tool error, not a release finding.")
+                    }
+                }
+            }
+            post {
+                always {
+                    archiveArtifacts artifacts: 'release-gate.*', allowEmptyArchive: true, fingerprint: true
+                }
+            }
+        }
+    }
+}

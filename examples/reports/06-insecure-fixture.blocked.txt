@@ -1,0 +1,101 @@
+
+ReleaseGate 1.0.0  ·  BLOCKED  (exit 1)
+──────────────────────────────────────────────────────────────────────────────
+  Project   tests/fixtures/bad-project (releasegate-bad-fixture)
+  Track     production   ·   Policy pack 2026.12   ·   built-in defaults
+  Artifact  tests/fixtures/insecure-debug.apk  (apk, 0.04 MiB, sha256 300948733c2c…)
+
+Project concept
+  • Project concept: Native Android · Kotlin (minSdk 21, targetSdk 36, compileSdk 33) · 1 app module, 0 library/feature modules.
+  • Detected stack: OkHttp, Coroutines.
+  • Toolchain: Gradle wrapper 9.9.0-20261219-snapshot; no CI configuration detected.
+  • Release build type in :app: R8/minification disabled, debuggable=true, shrinkResources=false. Unminified release bytecode is easy to inspect and larger than necessary.
+  • No automated test source files were found; the project currently relies on manual verification.
+  • Source manifest declares permissions: android.permission.INTERNET, android.permission.READ_SMS.
+  • Artifact concept — insecure-debug.apk: APK native-android · 0.0 MiB · 2 native lib(s) across arm64-v8a, armeabi-v7a.
+  • Packaged SDK inventory: AppLovin MAX [ads]. Ad SDKs are present without a detected Google UMP consent SDK; confirm your consent flow and data-safety declarations.
+  • Native library concept: 2 of 2 .so files are not 16 KB aligned (e.g. arm64-v8a/libold.so).
+  • Debug/test libraries are packaged: JUnit.
+  • Performance concept: no baseline profile is packaged in the artifact; only unprofiled execution is available.
+
+Findings
+  Blocking (10)
+  ✗ RG-ART-005  Artifact is not signed with the Android debug certificate  [blocker]
+      Artifact is signed with the Android debug certificate: CN=Android Debug, O=Android, C=US (SHA-256 3d7536450e6aaf00…)
+      Fix: Sign the artifact with the real upload/release key and ensure the release build type uses a release signingConfig.
+  ✗ RG-ART-015  No keystores, private keys or local config files are packaged  [blocker]
+      1 prohibited keystore/private-key/local-config file(s) are packaged: assets/local.properties
+      Fix: Remove the files from source sets/assets, add them to .gitignore, rotate any exposed credentials, and enforce a packaging exclude block in Gradle.
+  ✗ RG-DRF-002  Artifact versionCode matches project source  [blocker]
+      Artifact versionCode 1 does not match source :app ([7])
+      Fix: Make versionCode statically resolvable in build.gradle(.kts) (or pass a matching source checkout) and rebuild so the artifact carries the reviewed version code.
+  ✗ RG-MAN-001  Artifact manifest is not debuggable  [blocker]
+      Packaged manifest sets android:debuggable="true" on <application>
+      Fix: Remove debug manifest overlays from the release variant, ensure debuggable is false, and rebuild the release artifact.
+  ✗ RG-MAN-003  Cleartext production traffic is disabled  [blocker]
+      Packaged manifest sets android:usesCleartextTraffic="true" on <application>
+      Fix: Remove usesCleartextTraffic="true", serve endpoints over HTTPS, and target a current SDK. If debug HTTP access is needed, scope it to a debug-only networkSecurityConfig and do not ship it in release.
+  ✗ RG-MAN-011  Packaged target SDK meets Play/policy minimum  [blocker]
+      Packaged targetSdk 28 is below the policy minimum 36 (policy pack 2026.12)
+      Fix: Raise targetSdk to at least 36 (and compileSdk to the matching platform), fix Android behavior changes, rebuild and retest. Only lower android.min_target_sdk with documented approval for non-Play tracks.
+  ✗ RG-SEC-001  No hardcoded secrets detected in artifact  [blocker]
+      5 hardcoded secret match(es) detected (patterns: aws_access_key_id, github_token, google_api_key, private_key_block, stripe_live_secret_key); values are redacted in this report
+      Fix: Revoke and rotate the leaked credential immediately, remove it from source/history, and move the secret behind a backend or short-lived token exchange. Restrict API keys with provider allowlists and rebuild.
+  ✗ RG-SRC-002  Release build type is not debuggable  [blocker]
+      Release build type sets debuggable/isDebuggable = true in :app
+      Fix: Remove debuggable = true / isDebuggable = true from the release build type and rebuild.
+  ✗ RG-SRC-003  Release build type does not use debug signing  [blocker]
+      Release build type references the debug signing configuration in :app
+      Fix: Configure a release signing config loaded from environment variables or CI secrets, or sign the artifact in a dedicated CI step with the upload key. Never reference signingConfigs.debug from release.
+  ✗ RG-SRC-008  Source manifests do not opt release into unsafe flags  [blocker]
+      2 unsafe release flag(s) found in source manifests: app/src/main/AndroidManifest.xml: android:debuggable=true, app/src/main/AndroidManifest.xml: android:usesCleartextTraffic=true
+      Fix: Remove android:debuggable/android:testOnly/android:usesCleartextTraffic="true" from release manifests. Keep debug-only flags in src/debug/AndroidManifest.xml, which is excluded from release builds.
+
+  Warnings — non-blocking (15)
+  ! RG-ART-012  Native libraries support 16 KB page sizes  [warning]
+      2 of 2 native library file(s) are not 16 KB page-size aligned across arm64-v8a, armeabi-v7a: arm64-v8a/libold.so (ELF p_align=0x1000, ZIP offset alignment=aligned); armeabi-v7a/libold.so (ELF p_align=0x1000, ZIP offset alignment=aligned)
+  ! RG-ART-014  No debug/test libraries are packaged in release  [warning]
+      Debug/test libraries are packaged in release DEX: JUnit (1 class sample(s))
+  ! RG-DRF-003  Artifact versionName matches project source  [warning]
+      Artifact versionName '1.0-bad' does not match source :app (['9.9'])
+  ! RG-DRF-004  Artifact SDK levels match project source  [warning]
+      Artifact SDK levels do not match source :app: targetSdk artifact=28 source=[36]
+  ! RG-MAN-004  Backup posture is reviewed  [warning]
+      android:allowBackup is enabled without dataExtractionRules or fullBackupContent rules
+  ! RG-MAN-005  Exported components are protected or launcher-only  [warning]
+      2 exported component(s) lack a permission and are not the launcher activity: activity .DeepLinkActivity, service .ExportedService
+  ! RG-MAN-006  Restricted permissions are reviewed  [warning]
+      2 restricted/special-access permission(s) require review or removal: android.permission.QUERY_ALL_PACKAGES, android.permission.READ_SMS
+  ! RG-MAN-010  Deep links do not use cleartext http scheme  [warning]
+      1 component(s) register cleartext http:// deep links: .DeepLinkActivity (insecure.example.org)
+  ! RG-MAN-012  Packaged min SDK meets policy floor  [warning]
+      Packaged minSdk 21 is below the policy floor 23
+  ! RG-PRJ-002  Gradle wrapper is pinned  [warning]
+      Gradle wrapper is not pinned: distributionUrl is not pinned to a stable release: https://services.gradle.org/distributions/gradle-9.9.0-20261219-snapshot-bin.zip; gradle/wrapper/gradle-wrapper.jar is missing; gradlew is missing
+  ! RG-SEC-002  No insecure http:// endpoints referenced in artifact  [warning]
+      2 cleartext http:// endpoint(s) referenced in the artifact (e.g. http://example.org/portal, http://insecure-endpoint.example.net/api/v1)
+  ! RG-SEC-003  No placeholder or development hosts in artifact  [warning]
+      8 placeholder/development match(es) for patterns [10.0.2.2, example.org, localhost, your_api_key] in 3 source(s): AndroidManifest.xml, assets/config.json, classes.dex
+  ! RG-SRC-001  Release build type enables R8 minification  [warning]
+      Release build type has minification disabled (isMinifyEnabled/minifyEnabled = false) in :app
+  ! RG-SRC-004  Release dependencies are pinned  [warning]
+      2 release dependency declaration(s) use dynamic or SNAPSHOT versions: com.squareup.okhttp3:okhttp:4.+ (implementation), org.jetbrains.kotlinx:kotlinx-coroutines-core:1.9.0-SNAPSHOT (implementation)
+  ! RG-SRC-009  compileSdk is declared and at least targetSdk  [warning]
+      compileSdk is lower than targetSdk: :app: compileSdk 33 < targetSdk 36
+
+  Advisory (3)
+  i RG-ART-013  Baseline profile is packaged in the artifact  [info]
+      No baseline profile entry (assets/dexopt/baseline.prof or AAB profile metadata) is packaged in the artifact
+  i RG-SRC-005  Automated test sources are present  [info]
+      No automated test source files (src/test or src/androidTest) were found in the project
+  i RG-SRC-006  Baseline profile is configured  [info]
+      No app-specific baseline-profile file, plugin or module was found in source
+
+  Passed: RG-PRJ-001, RG-PRJ-003, RG-ART-001, RG-ART-002, RG-ART-003, RG-ART-004, RG-ART-011, RG-MAN-002, RG-PLAY-001, RG-PLAY-002, RG-DRF-001, RG-EVD-006  (12)
+  Skipped: RG-SRC-007, RG-SRC-010, RG-SRC-011, RG-ART-006, RG-ART-007, RG-ART-008, RG-ART-010, RG-ART-016, RG-MAN-007, RG-MAN-008, RG-MAN-009, RG-SEC-004, RG-PLAY-007, RG-ART-009, RG-EVD-001, RG-EVD-002, RG-EVD-003, RG-EVD-004, RG-EVD-005, RG-PLAY-003, RG-PLAY-004, RG-PLAY-005, RG-PLAY-006  (23)
+  Use --verbose to list passed/skipped details.
+
+──────────────────────────────────────────────────────────────────────────────
+  Summary  12 passed · 28 failed · 23 skipped · 0 waived  |  63 rules evaluated (0 disabled)
+  Failed by severity  blockers: 10 · warnings: 15 · advisory: 3  |  fail_on_warnings: false
+  Decision: BLOCKED — 10 blocker-severity finding(s); Blocking rules: RG-SRC-002, RG-SRC-003, RG-SRC-008, RG-ART-005, RG-ART-015, RG-MAN-001, RG-MAN-003, RG-MAN-011, RG-SEC-001, RG-DRF-002

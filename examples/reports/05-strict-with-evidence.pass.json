@@ -1,0 +1,2246 @@
+{
+  "schema_version": "1.0",
+  "tool": {
+    "name": "ReleaseGate",
+    "version": "1.0.0"
+  },
+  "generated_at": "2026-12-20T11:34:39.677988Z",
+  "decision": "pass",
+  "exit_code": 0,
+  "reasons": [
+    "No blocking findings",
+    "2 warning-severity finding(s) are non-blocking (fail_on_warnings is false)",
+    "1 advisory finding(s)"
+  ],
+  "track": "production",
+  "policy": {
+    "path": "examples/releasegate-strict.toml",
+    "pack_version": "2026.12",
+    "effective": {
+      "pack_version": "2026.12",
+      "track": "production",
+      "fail_on_warnings": false,
+      "require_artifact": true,
+      "require_project": false,
+      "play_aab_only": true,
+      "unwaivable_rules": [
+        "RG-ART-001",
+        "RG-ART-004",
+        "RG-ART-005",
+        "RG-ART-015",
+        "RG-MAN-001",
+        "RG-MAN-002",
+        "RG-MAN-003",
+        "RG-MAN-011",
+        "RG-SEC-001",
+        "RG-SRC-002",
+        "RG-SRC-003",
+        "RG-SRC-008",
+        "RG-DRF-001",
+        "RG-DRF-002",
+        "RG-EVD-006"
+      ],
+      "android": {
+        "min_target_sdk": 36,
+        "min_supported_sdk": 23,
+        "min_version_code": 1,
+        "max_version_code": 2100000000,
+        "allowed_application_ids": [
+          "com.debk007.template"
+        ],
+        "allowed_signing_digests": [
+          "6680b36e3a4a78942cd0e3f872b43b3866c8b6d2ac4cfc5f94ed90f53bca7f0f"
+        ],
+        "require_16kb_alignment": true,
+        "last_published_version_code": null
+      },
+      "manifest": {
+        "backup_policy": "warn",
+        "require_network_security_config": false
+      },
+      "permissions": {
+        "deny": [],
+        "allow_only": [],
+        "review_allow": []
+      },
+      "security": {
+        "placeholder_patterns": [
+          "localhost",
+          "127.0.0.1",
+          "0.0.0.0",
+          "10.0.2.2",
+          "example.com",
+          "example.org",
+          "changeme",
+          "your-api-key",
+          "your_api_key",
+          "dummy_api_key",
+          "test_api_key"
+        ],
+        "http_url_allowlist": [
+          "http://schemas.android.com",
+          "http://www.w3.org",
+          "http://xml.org",
+          "http://java.sun.com",
+          "http://schemas.xmlsoap.org",
+          "http://www.apache.org",
+          "http://creativecommons.org",
+          "http://ns.adobe.com",
+          "http://purl.org",
+          "http://www.ietf.org",
+          "http://tools.ietf.org",
+          "http://json-schema.org",
+          "http://schemas.microsoft.com",
+          "http://schemas.openxmlformats.org"
+        ],
+        "extra_secret_patterns": [],
+        "blocked_dependencies": []
+      },
+      "privacy": {
+        "blocked_trackers": []
+      },
+      "size": {
+        "max_apk_mb": 100.0,
+        "max_aab_mb": 200.0
+      },
+      "evidence": {
+        "require_test_report": true,
+        "require_coverage": true,
+        "min_coverage_percent": 80.0,
+        "require_mapping": true,
+        "require_release_approval": true,
+        "approval_max_age_hours": 72.0
+      },
+      "play_policy": {
+        "enforce_upcoming": true,
+        "app_type": "app",
+        "require_policy_attestations": true,
+        "require_data_safety": true,
+        "require_vitals": true,
+        "require_memory_metrics": true,
+        "attestation_max_age_days": 365,
+        "max_user_perceived_crash_rate": 1.09,
+        "max_user_perceived_anr_rate": 0.47,
+        "max_excessive_partial_wake_lock_rate": 5.0,
+        "dex_threshold_mb_app": 10.0,
+        "dex_threshold_mb_game": 50.0,
+        "dex_min_metric_percent": 25.0,
+        "required_attestation_areas": [
+          "restricted_content",
+          "impersonation",
+          "intellectual_property",
+          "user_data_privacy",
+          "permissions_sensitive_apis",
+          "device_network_abuse",
+          "deceptive_behavior_misrepresentation",
+          "sdk_requirements",
+          "payments_subscriptions",
+          "ads",
+          "store_listing_metadata_content_ratings",
+          "spam_functionality_ux",
+          "malware_unwanted_software_ad_fraud"
+        ]
+      },
+      "rule_overrides": {},
+      "waiver_count": 1
+    }
+  },
+  "project": {
+    "path": "examples/upstream-sample",
+    "profile": {
+      "name": "Kotlin Android Tempate",
+      "is_android_project": true,
+      "kind": "native-android",
+      "kind_label": "Native Android",
+      "languages": [
+        "Kotlin"
+      ],
+      "stack": [
+        "Jetpack Compose",
+        "Hilt",
+        "KSP",
+        "Retrofit",
+        "Kotlinx Serialization",
+        "Coil",
+        "Navigation",
+        "Material 3",
+        "Coroutines",
+        "Detekt"
+      ],
+      "agp_version": "9.5.1",
+      "kotlin_version": "2.4.21",
+      "gradle_wrapper": {
+        "version": "9.9.0",
+        "pinned": true,
+        "issues": []
+      },
+      "app_modules": [
+        {
+          "path": ":app",
+          "directory": "app",
+          "type": "app",
+          "plugins": [
+            "com.android.application",
+            "com.google.dagger.hilt.android",
+            "com.google.devtools.ksp",
+            "org.jetbrains.kotlin.plugin.compose",
+            "org.jetbrains.kotlin.plugin.serialization",
+            "io.gitlab.arturbosch.detekt"
+          ],
+          "namespace": "com.debk007.template",
+          "compile_sdk": 37,
+          "application_id": "com.debk007.template",
+          "min_sdk": 24,
+          "target_sdk": 36,
+          "version_code": 1,
+          "version_name": "1.0",
+          "flavors": [],
+          "flavor_dimensions": [],
+          "build_types": [
+            "release"
+          ],
+          "signing_configs": [],
+          "release": {
+            "resolved": true,
+            "present": true,
+            "minify": false,
+            "debuggable": false,
+            "shrink_resources": false,
+            "uses_debug_signing": false,
+            "signing_config": null
+          },
+          "compose": true,
+          "dependencies_count": 25,
+          "notes": []
+        }
+      ],
+      "library_modules": [],
+      "other_modules": [],
+      "tests": {
+        "unit_files": 1,
+        "instrumented_files": 1,
+        "frameworks": [
+          "JUnit 4",
+          "Espresso",
+          "Compose UI Test"
+        ]
+      },
+      "baseline_profile_configured": false,
+      "baseline_profile_evidence": [],
+      "ci_files": [
+        ".github/workflows/build_apk.yml"
+      ],
+      "uses_webview": false,
+      "has_native_code": false,
+      "native_code_evidence": [],
+      "source_manifests": [
+        "app/src/main/AndroidManifest.xml"
+      ],
+      "source_permissions": [
+        "android.permission.INTERNET",
+        "android.permission.ACCESS_NETWORK_STATE",
+        "android.permission.POST_NOTIFICATIONS"
+      ],
+      "source_trackers": {},
+      "edge_to_edge": {
+        "opt_out": [],
+        "signals": [],
+        "values_xml_scanned": 3,
+        "layout_xml_scanned": 0,
+        "main_code_files_scanned": 17
+      },
+      "sign_in": {
+        "auth_signals": [],
+        "restore_credentials_signals": [],
+        "block_store_signals": []
+      },
+      "main_source_files": 17,
+      "layout_files": 0,
+      "notes": []
+    }
+  },
+  "artifacts": [
+    {
+      "path": "examples/artifacts/upstream-release-signed.aab",
+      "type": "aab",
+      "size_bytes": 9261703,
+      "size_mb": 8.83,
+      "sha256": "fc4c86dff41a1475b20cb2ce37f4975c08934e74d0573aae5d8986980f815e87",
+      "package": "com.debk007.template",
+      "version_code": 1,
+      "version_name": "1.0",
+      "min_sdk": 24,
+      "target_sdk": 36,
+      "compile_sdk": 37,
+      "framework": "native-android",
+      "compose": true,
+      "abis": [
+        "arm64-v8a",
+        "armeabi-v7a",
+        "x86",
+        "x86_64"
+      ],
+      "native_libs_count": 4,
+      "dex_file_count": 2,
+      "dex_size_mb": 24.36,
+      "class_count": 17543,
+      "trackers": {},
+      "baseline_profile_packaged": true,
+      "feature_modules": [],
+      "signing": {
+        "present": true,
+        "verified": true,
+        "verification_tool": "jarsigner",
+        "verification_error": null,
+        "schemes": [
+          "jar"
+        ],
+        "certs": [
+          {
+            "subject": "C=US, ST=Demo, L=Demo, O=ReleaseGate, OU=Release Engineering, CN=ReleaseGate Demo",
+            "sha256": "6680b36e3a4a78942cd0e3f872b43b3866c8b6d2ac4cfc5f94ed90f53bca7f0f",
+            "sha1": "12fc6cf1b40f1218f71156978fdb40223904e1dc",
+            "issuer": "C=US, ST=Demo, L=Demo, O=ReleaseGate, OU=Release Engineering, CN=ReleaseGate Demo",
+            "not_before": "2026-12-18T18:18:42Z",
+            "not_after": "2054-05-05T18:18:42Z",
+            "is_debug": false
+          }
+        ],
+        "v1_entries": [
+          "META-INF/RELEASE-.RSA"
+        ],
+        "notes": []
+      },
+      "readable": true
+    }
+  ],
+  "concept": {
+    "insights": [
+      "Project concept: Native Android · Kotlin (minSdk 24, targetSdk 36, compileSdk 37) · 1 app module, 0 library/feature modules.",
+      "Detected stack: Jetpack Compose, Hilt, KSP, Retrofit, Kotlinx Serialization, Coil, Navigation, Material 3….",
+      "Toolchain: AGP 9.5.1, Kotlin 2.4.21, Gradle wrapper 9.9.0; CI detected in .github/workflows/build_apk.yml.",
+      "Release build type in :app: R8/minification disabled, debuggable=false, shrinkResources=false. Unminified release bytecode is easy to inspect and larger than necessary.",
+      "No release signingConfig is declared in source; signing is expected from an external CI step (the packaged artifact must still be signed and verified).",
+      "Edge-to-edge concept: no edge-to-edge/window-insets handling signals were found in main sources or resource XML; a targetSdk 35+ app will draw content under system bars unless handled elsewhere.",
+      "No app-specific baseline profile was found in source; Compose/Flutter startup paths rely only on library profiles.",
+      "Test concept: 1 unit test file(s), 1 instrumented test file(s) (JUnit 4, Espresso, Compose UI Test).",
+      "Source manifest declares permissions: android.permission.INTERNET, android.permission.ACCESS_NETWORK_STATE, android.permission.POST_NOTIFICATIONS.",
+      "Artifact concept — upstream-release-signed.aab: AAB native-android (Jetpack Compose) · 8.8 MiB · 4 native lib(s) across arm64-v8a, armeabi-v7a, x86, x86_64.",
+      "Native library concept: all packaged .so files are 16 KB page-size aligned (minimum LOAD p_align 16384).",
+      "Performance concept: a baseline profile is packaged in the artifact."
+    ]
+  },
+  "play_policy": {
+    "sources": [
+      {
+        "id": "technical_quality_requirements",
+        "title": "Play Console technical quality requirements",
+        "url": "https://support.google.com/googleplay/android-developer/answer/17492799?hl=en"
+      },
+      {
+        "id": "product_requirements",
+        "title": "Google Play Product Requirements (memory usage, DEX optimization)",
+        "url": "https://support.google.com/googleplay/android-developer/answer/18852573?hl=en"
+      },
+      {
+        "id": "target_api_level",
+        "title": "Google Play Target API Level policy",
+        "url": "https://support.google.com/googleplay/android-developer/answer/11917020?hl=en"
+      },
+      {
+        "id": "developer_content_policy",
+        "title": "Google Play Developer Policy Center",
+        "url": "https://play.google/developer-content-policy/"
+      }
+    ],
+    "requirements": [
+      {
+        "id": "target-api-level",
+        "title": "Target API Level policy (new apps/updates within one year of latest major Android release)",
+        "rules": [
+          "RG-MAN-011"
+        ],
+        "status": "enforced",
+        "effective_date": null,
+        "url": "https://support.google.com/googleplay/android-developer/answer/11917020?hl=en"
+      },
+      {
+        "id": "64-bit",
+        "title": "64-bit native library support",
+        "rules": [
+          "RG-PLAY-001"
+        ],
+        "status": "enforced",
+        "effective_date": null,
+        "url": "https://support.google.com/googleplay/android-developer/answer/17492799?hl=en"
+      },
+      {
+        "id": "16kb-page-size",
+        "title": "16 KB memory page size support for native code apps",
+        "rules": [
+          "RG-ART-012"
+        ],
+        "status": "enforced",
+        "effective_date": null,
+        "url": "https://support.google.com/googleplay/android-developer/answer/17492799?hl=en"
+      },
+      {
+        "id": "core-vitals",
+        "title": "Core vitals / bad-behavior thresholds (crash <= 1.09%, ANR <= 0.47%, partial wake locks <= 5%)",
+        "rules": [
+          "RG-PLAY-004"
+        ],
+        "status": "enforced",
+        "effective_date": null,
+        "url": "https://support.google.com/googleplay/android-developer/answer/17492799?hl=en"
+      },
+      {
+        "id": "dex-code-optimization",
+        "title": "DEX code optimization (apps > 10 MB / games > 50 MB DEX: >= 25% across applicable metrics)",
+        "rules": [
+          "RG-PLAY-002"
+        ],
+        "status": "upcoming",
+        "effective_date": "2027-02-15",
+        "url": "https://support.google.com/googleplay/android-developer/answer/18852573?hl=en"
+      },
+      {
+        "id": "memory-usage-optimization",
+        "title": "Memory usage optimization (Anonymous RSS+Swap and bitmap P90 thresholds)",
+        "rules": [
+          "RG-PLAY-005"
+        ],
+        "status": "upcoming",
+        "effective_date": "2027-02-15",
+        "url": "https://support.google.com/googleplay/android-developer/answer/18852573?hl=en"
+      },
+      {
+        "id": "zero-tap-sign-in",
+        "title": "Zero-Tap Sign-In restoration via Restore Credentials API (sign-in apps; games exempt)",
+        "rules": [
+          "RG-PLAY-003"
+        ],
+        "status": "upcoming",
+        "effective_date": "2027-04-01",
+        "url": "https://support.google.com/googleplay/android-developer/answer/17492799?hl=en"
+      },
+      {
+        "id": "permissions",
+        "title": "Permissions and APIs that access sensitive information",
+        "rules": [
+          "RG-MAN-006",
+          "RG-MAN-007",
+          "RG-MAN-008"
+        ],
+        "status": "enforced",
+        "effective_date": null,
+        "url": "https://support.google.com/googleplay/android-developer/answer/12579724"
+      },
+      {
+        "id": "user-data-data-safety",
+        "title": "User Data policy, Data safety declarations, privacy policy and account deletion",
+        "rules": [
+          "RG-PLAY-007",
+          "RG-MAN-004",
+          "RG-SEC-001"
+        ],
+        "status": "enforced",
+        "effective_date": null,
+        "url": "https://support.google.com/googleplay/android-developer/answer/9888076"
+      },
+      {
+        "id": "ads-and-sdks",
+        "title": "Ads, SDK requirements, blocked/unwanted SDKs and tracker inventory",
+        "rules": [
+          "RG-SEC-004",
+          "RG-PLAY-006",
+          "RG-PLAY-007"
+        ],
+        "status": "enforced",
+        "effective_date": null,
+        "url": "https://support.google.com/googleplay/android-developer/answer/9857753"
+      },
+      {
+        "id": "developer-content-policies",
+        "title": "Developer Policy Center content and conduct policies (attested per area)",
+        "rules": [
+          "RG-PLAY-006"
+        ],
+        "status": "enforced",
+        "effective_date": null,
+        "url": "https://play.google/developer-content-policy/"
+      },
+      {
+        "id": "play-upload-integrity",
+        "title": "App bundle / signing / versionCode uniqueness and size requirements",
+        "rules": [
+          "RG-ART-003",
+          "RG-ART-004",
+          "RG-ART-005",
+          "RG-ART-006",
+          "RG-ART-008",
+          "RG-ART-011",
+          "RG-ART-016"
+        ],
+        "status": "enforced",
+        "effective_date": null,
+        "url": "https://support.google.com/googleplay/android-developer/answer/9859372"
+      }
+    ]
+  },
+  "summary": {
+    "total": 63,
+    "passed": 49,
+    "failed": 3,
+    "skipped": 10,
+    "waived": 1,
+    "blocking": 0,
+    "blockers": 0,
+    "warnings": 2,
+    "info": 1,
+    "rules_evaluated": 63,
+    "rules_disabled": 0,
+    "fail_on_warnings": false
+  },
+  "findings": [
+    {
+      "rule_id": "RG-PRJ-001",
+      "title": "Supported Android Gradle project detected",
+      "category": "project",
+      "status": "PASS",
+      "severity": "blocker",
+      "default_severity": "blocker",
+      "blocking": false,
+      "message": "Detected 1 app module(s), 0 library/feature module(s) in Kotlin Android Tempate (6 plugins on primary app module)",
+      "observed": null,
+      "expected": null,
+      "location": "examples/upstream-sample",
+      "remediation": "Run the gate with --project pointing at the repository root that contains settings.gradle(.kts) and an application module. Use --source-only=false with --artifact for artifact-only CI jobs.",
+      "details": {
+        "project": "Kotlin Android Tempate",
+        "app_modules": [
+          ":app"
+        ],
+        "library_modules": [],
+        "kind": "native-android"
+      },
+      "artifact": null,
+      "artifact_sha256": null,
+      "waiver": null
+    },
+    {
+      "rule_id": "RG-PRJ-002",
+      "title": "Gradle wrapper is pinned",
+      "category": "project",
+      "status": "PASS",
+      "severity": "warning",
+      "default_severity": "warning",
+      "blocking": false,
+      "message": "Gradle wrapper is pinned to 9.9.0",
+      "observed": null,
+      "expected": null,
+      "location": "settings.gradle.kts",
+      "remediation": "Commit gradle/wrapper/gradle-wrapper.properties with a versioned distributionUrl such as gradle-9.9.0-bin.zip and keep gradlew, gradlew.bat and gradle-wrapper.jar in the repository.",
+      "details": {
+        "version": "9.9.0"
+      },
+      "artifact": null,
+      "artifact_sha256": null,
+      "waiver": null
+    },
+    {
+      "rule_id": "RG-PRJ-003",
+      "title": "App modules declare SDK and version fields",
+      "category": "project",
+      "status": "PASS",
+      "severity": "warning",
+      "default_severity": "warning",
+      "blocking": false,
+      "message": "All app modules declare namespace, applicationId, minSdk, targetSdk, versionCode and versionName",
+      "observed": null,
+      "expected": null,
+      "location": "app/build.gradle.kts",
+      "remediation": "Declare namespace, defaultConfig.applicationId, minSdk, targetSdk, versionCode and versionName directly in each app module's build.gradle(.kts), or keep convention plugins readable to static analysis.",
+      "details": {
+        "modules": {
+          ":app": {
+            "namespace": "com.debk007.template",
+            "application_id": "com.debk007.template",
+            "min_sdk": 24,
+            "target_sdk": 36,
+            "version_code": 1,
+            "version_name": "1.0"
+          }
+        }
+      },
+      "artifact": null,
+      "artifact_sha256": null,
+      "waiver": null
+    },
+    {
+      "rule_id": "RG-SRC-001",
+      "title": "Release build type enables R8 minification",
+      "category": "source",
+      "status": "FAIL",
+      "severity": "warning",
+      "default_severity": "warning",
+      "blocking": false,
+      "message": "Release build type has minification disabled (isMinifyEnabled/minifyEnabled = false) in :app",
+      "observed": {
+        "minify_enabled": false,
+        "modules": [
+          ":app"
+        ]
+      },
+      "expected": {
+        "minify_enabled": true
+      },
+      "location": "app/build.gradle.kts",
+      "remediation": "Set isMinifyEnabled = true (Kotlin DSL) or minifyEnabled true (Groovy) on the release build type, add proguard-rules.pro for reflection-heavy libraries and archive the generated mapping.txt.",
+      "details": {
+        "modules": [
+          {
+            "path": ":app",
+            "shrink_resources": false,
+            "has_keep_rules_file": true
+          }
+        ]
+      },
+      "artifact": null,
+      "artifact_sha256": null,
+      "waiver": null
+    },
+    {
+      "rule_id": "RG-SRC-002",
+      "title": "Release build type is not debuggable",
+      "category": "source",
+      "status": "PASS",
+      "severity": "blocker",
+      "default_severity": "blocker",
+      "blocking": false,
+      "message": "Release build type is not debuggable in source",
+      "observed": false,
+      "expected": null,
+      "location": "app/build.gradle.kts",
+      "remediation": "Remove debuggable = true / isDebuggable = true from the release build type and rebuild.",
+      "details": {},
+      "artifact": null,
+      "artifact_sha256": null,
+      "waiver": null
+    },
+    {
+      "rule_id": "RG-SRC-003",
+      "title": "Release build type does not use debug signing",
+      "category": "source",
+      "status": "PASS",
+      "severity": "blocker",
+      "default_severity": "blocker",
+      "blocking": false,
+      "message": "Release build type does not reference the debug signing configuration (no signingConfig in source; external CI signing expected)",
+      "observed": null,
+      "expected": null,
+      "location": "app/build.gradle.kts",
+      "remediation": "Configure a release signing config loaded from environment variables or CI secrets, or sign the artifact in a dedicated CI step with the upload key. Never reference signingConfigs.debug from release.",
+      "details": {},
+      "artifact": null,
+      "artifact_sha256": null,
+      "waiver": null
+    },
+    {
+      "rule_id": "RG-SRC-004",
+      "title": "Release dependencies are pinned",
+      "category": "source",
+      "status": "PASS",
+      "severity": "warning",
+      "default_severity": "warning",
+      "blocking": false,
+      "message": "All 18 statically resolved release dependency declaration(s) are pinned (no dynamic or SNAPSHOT versions)",
+      "observed": null,
+      "expected": null,
+      "location": "app/build.gradle.kts",
+      "remediation": "Pin dependency versions in build.gradle(.kts) or gradle/libs.versions.toml, use a lockfile or dependency verification, and remove SNAPSHOT versions before release.",
+      "details": {
+        "release_dependencies_scanned": 18
+      },
+      "artifact": null,
+      "artifact_sha256": null,
+      "waiver": null
+    },
+    {
+      "rule_id": "RG-SRC-005",
+      "title": "Automated test sources are present",
+      "category": "source",
+      "status": "PASS",
+      "severity": "info",
+      "default_severity": "info",
+      "blocking": false,
+      "message": "Automated test sources found: 1 unit test file(s), 1 instrumented test file(s) (JUnit 4, Espresso, Compose UI Test)",
+      "observed": null,
+      "expected": null,
+      "location": "examples/upstream-sample",
+      "remediation": "Add tests under src/test (JVM/Robolectric) or src/androidTest (instrumented/Compose) and pass the produced JUnit XML report with --test-report so RG-EVD-001 enforces passing results.",
+      "details": {
+        "unit_files": 1,
+        "instrumented_files": 1,
+        "frameworks": [
+          "JUnit 4",
+          "Espresso",
+          "Compose UI Test"
+        ]
+      },
+      "artifact": null,
+      "artifact_sha256": null,
+      "waiver": null
+    },
+    {
+      "rule_id": "RG-SRC-006",
+      "title": "Baseline profile is configured",
+      "category": "performance",
+      "status": "FAIL",
+      "severity": "info",
+      "default_severity": "info",
+      "blocking": false,
+      "message": "No app-specific baseline-profile file, plugin or module was found in source (Jetpack Compose app: startup journeys benefit most)",
+      "observed": null,
+      "expected": "src/main/baseline-prof.txt, androidx.baselineprofile plugin or a macrobenchmark/baselineprofile module",
+      "location": "examples/upstream-sample",
+      "remediation": "Compose apps benefit most from baseline profiles: add the androidx.baselineprofile plugin, a macrobenchmark module and generate app/src/main/baseline-prof.txt for startup journeys.",
+      "details": {},
+      "artifact": null,
+      "artifact_sha256": null,
+      "waiver": null
+    },
+    {
+      "rule_id": "RG-SRC-007",
+      "title": "No forbidden dependencies are declared",
+      "category": "security",
+      "status": "SKIP",
+      "severity": "blocker",
+      "default_severity": "blocker",
+      "blocking": false,
+      "message": "No security.blocked_dependencies configured; forbidden-dependency check skipped",
+      "observed": null,
+      "expected": null,
+      "location": "app/build.gradle.kts",
+      "remediation": null,
+      "details": {},
+      "artifact": null,
+      "artifact_sha256": null,
+      "waiver": null
+    },
+    {
+      "rule_id": "RG-SRC-008",
+      "title": "Source manifests do not opt release into unsafe flags",
+      "category": "source",
+      "status": "PASS",
+      "severity": "blocker",
+      "default_severity": "blocker",
+      "blocking": false,
+      "message": "Source manifests (1 scanned, debug overlays excluded) do not enable debuggable, testOnly or cleartext traffic",
+      "observed": null,
+      "expected": null,
+      "location": "app/src/main/AndroidManifest.xml",
+      "remediation": "Remove android:debuggable/android:testOnly/android:usesCleartextTraffic=\"true\" from release manifests. Keep debug-only flags in src/debug/AndroidManifest.xml, which is excluded from release builds.",
+      "details": {
+        "manifests_scanned": [
+          "app/src/main/AndroidManifest.xml"
+        ]
+      },
+      "artifact": null,
+      "artifact_sha256": null,
+      "waiver": null
+    },
+    {
+      "rule_id": "RG-SRC-009",
+      "title": "compileSdk is declared and at least targetSdk",
+      "category": "source",
+      "status": "PASS",
+      "severity": "warning",
+      "default_severity": "warning",
+      "blocking": false,
+      "message": "compileSdk is declared and >= targetSdk for :app",
+      "observed": null,
+      "expected": null,
+      "location": "app/build.gradle.kts",
+      "remediation": "Raise compileSdk (and install the matching SDK platform) so that compileSdk >= targetSdk.",
+      "details": {},
+      "artifact": null,
+      "artifact_sha256": null,
+      "waiver": null
+    },
+    {
+      "rule_id": "RG-SRC-010",
+      "title": "Release themes do not opt out of edge-to-edge enforcement",
+      "category": "ui",
+      "status": "PASS",
+      "severity": "blocker",
+      "default_severity": "blocker",
+      "blocking": false,
+      "message": "No windowOptOutEdgeToEdgeEnforcement=true opt-out in 3 release values XML file(s)",
+      "observed": null,
+      "expected": null,
+      "location": "examples/upstream-sample",
+      "remediation": "Remove <item name=\"android:windowOptOutEdgeToEdgeEnforcement\">true</item> from release themes, call enableEdgeToEdge()/handle WindowInsets in activities and Compose screens, test on Android 15/16 devices, or downgrade this rule or add a time-boxed waiver as temporary risk acceptance.",
+      "details": {
+        "values_xml_scanned": 3
+      },
+      "artifact": null,
+      "artifact_sha256": null,
+      "waiver": null
+    },
+    {
+      "rule_id": "RG-SRC-011",
+      "title": "Edge-to-edge and window-insets handling detected for modern targetSdk",
+      "category": "ui",
+      "status": "WAIVED",
+      "severity": "blocker",
+      "default_severity": "blocker",
+      "blocking": false,
+      "message": "No edge-to-edge/window-insets handling signals found in main sources/resources for source targetSdk 36: scanned 17 Kotlin/Java file(s), 0 layout XML and 3 values XML; Android 15+ draws the app under system bars, so content may overlap status/navigation bars",
+      "observed": {
+        "signals": [],
+        "target_sdk": 36
+      },
+      "expected": "at least one insets handling signal such as enableEdgeToEdge(), WindowInsetsCompat/setOnApplyWindowInsetsListener, Compose WindowInsets/Scaffold/systemBarsPadding, or fitsSystemWindows",
+      "location": "app/build.gradle.kts",
+      "remediation": "Adopt edge-to-edge handling: call enableEdgeToEdge() and apply WindowInsetsCompat insets in Views, or use Modifier.systemBarsPadding()/safeDrawingPadding()/Scaffold contentWindowInsets in Compose. Test gesture and 3-button navigation on Android 15+ devices. Cross-platform apps (Flutter/React Native/Capacitor) are skipped because the framework/plugins own inset handling.",
+      "details": {
+        "main_code_files_scanned": 17,
+        "layout_xml_scanned": 0,
+        "values_xml_scanned": 3
+      },
+      "artifact": null,
+      "artifact_sha256": null,
+      "waiver": {
+        "owner": "release-captain@example.com",
+        "reason": "Demo waiver: upstream sample predates edge-to-edge/WindowInsets migration; tracked upstream",
+        "expires": "2027-06-30",
+        "artifact_sha256": null,
+        "waiver_index": 1
+      }
+    },
+    {
+      "rule_id": "RG-ART-001",
+      "title": "Artifact exists, is readable and supported",
+      "category": "artifact",
+      "status": "PASS",
+      "severity": "blocker",
+      "default_severity": "blocker",
+      "blocking": false,
+      "message": "Valid AAB artifact inspected: 8.83 MiB, 174 entries, manifest decoded via protoxml",
+      "observed": {
+        "type": "aab",
+        "size_bytes": 9261703,
+        "entries": 174
+      },
+      "expected": "readable APK or AAB artifact",
+      "location": "examples/artifacts/upstream-release-signed.aab",
+      "remediation": "Build the release candidate first and pass its path with --artifact. Supported inputs are single APKs (including debug/release/split APKs) and Android App Bundles (.aab).",
+      "details": {
+        "sha256": "fc4c86dff41a1475b20cb2ce37f4975c08934e74d0573aae5d8986980f815e87",
+        "dex_files_parsed": 2,
+        "dex_parse_errors": [],
+        "inspection_notes": []
+      },
+      "artifact": "examples/artifacts/upstream-release-signed.aab",
+      "artifact_sha256": "fc4c86dff41a1475b20cb2ce37f4975c08934e74d0573aae5d8986980f815e87",
+      "waiver": null
+    },
+    {
+      "rule_id": "RG-ART-002",
+      "title": "Application identity is valid and allowed",
+      "category": "artifact",
+      "status": "PASS",
+      "severity": "blocker",
+      "default_severity": "blocker",
+      "blocking": false,
+      "message": "Packaged applicationId com.debk007.template is valid and matches android.allowed_application_ids",
+      "observed": "com.debk007.template",
+      "expected": [
+        "com.debk007.template"
+      ],
+      "location": "examples/artifacts/upstream-release-signed.aab",
+      "remediation": "Fix applicationId in the app module and rebuild. To pin a project to its expected IDs, set android.allowed_application_ids = [\"com.example.app\"] in releasegate.toml.",
+      "details": {},
+      "artifact": "examples/artifacts/upstream-release-signed.aab",
+      "artifact_sha256": "fc4c86dff41a1475b20cb2ce37f4975c08934e74d0573aae5d8986980f815e87",
+      "waiver": null
+    },
+    {
+      "rule_id": "RG-ART-003",
+      "title": "Version fields are valid",
+      "category": "artifact",
+      "status": "PASS",
+      "severity": "blocker",
+      "default_severity": "blocker",
+      "blocking": false,
+      "message": "Version metadata is valid: versionCode 1, versionName 1.0",
+      "observed": {
+        "version_code": 1,
+        "version_name": "1.0"
+      },
+      "expected": null,
+      "location": "examples/artifacts/upstream-release-signed.aab",
+      "remediation": "Declare a valid positive versionCode and a non-empty versionName in defaultConfig and rebuild.",
+      "details": {},
+      "artifact": "examples/artifacts/upstream-release-signed.aab",
+      "artifact_sha256": "fc4c86dff41a1475b20cb2ce37f4975c08934e74d0573aae5d8986980f815e87",
+      "waiver": null
+    },
+    {
+      "rule_id": "RG-ART-004",
+      "title": "Artifact signature is present and valid",
+      "category": "signing",
+      "status": "PASS",
+      "severity": "blocker",
+      "default_severity": "blocker",
+      "blocking": false,
+      "message": "Signature verified with jarsigner: scheme(s) jar; signer C=US, ST=Demo, L=Demo, O=ReleaseGate, OU=Release Engineering, CN=ReleaseGate Demo",
+      "observed": {
+        "verified": true,
+        "schemes": [
+          "jar"
+        ]
+      },
+      "expected": "valid APK/JAR signature",
+      "location": "examples/artifacts/upstream-release-signed.aab",
+      "remediation": "Sign the AAB with jarsigner using the upload key (or use Play App Signing from a signed AAB) and sign APKs with apksigner. Configure signing in CI secrets and rebuild.",
+      "details": {
+        "signing": {
+          "present": true,
+          "verified": true,
+          "verification_tool": "jarsigner",
+          "verification_error": null,
+          "schemes": [
+            "jar"
+          ],
+          "certs": [
+            {
+              "subject": "C=US, ST=Demo, L=Demo, O=ReleaseGate, OU=Release Engineering, CN=ReleaseGate Demo",
+              "sha256": "6680b36e3a4a78942cd0e3f872b43b3866c8b6d2ac4cfc5f94ed90f53bca7f0f",
+              "sha1": "12fc6cf1b40f1218f71156978fdb40223904e1dc",
+              "issuer": "C=US, ST=Demo, L=Demo, O=ReleaseGate, OU=Release Engineering, CN=ReleaseGate Demo",
+              "not_before": "2026-12-18T18:18:42Z",
+              "not_after": "2054-05-05T18:18:42Z",
+              "is_debug": false
+            }
+          ],
+          "v1_entries": [
+            "META-INF/RELEASE-.RSA"
+          ],
+          "notes": []
+        }
+      },
+      "artifact": "examples/artifacts/upstream-release-signed.aab",
+      "artifact_sha256": "fc4c86dff41a1475b20cb2ce37f4975c08934e74d0573aae5d8986980f815e87",
+      "waiver": null
+    },
+    {
+      "rule_id": "RG-ART-005",
+      "title": "Artifact is not signed with the Android debug certificate",
+      "category": "signing",
+      "status": "PASS",
+      "severity": "blocker",
+      "default_severity": "blocker",
+      "blocking": false,
+      "message": "Artifact is not signed with the Android debug certificate (1 signer certificate(s): C=US, ST=Demo, L=Demo, O=ReleaseGate, OU=Release Engineering, CN=ReleaseGate Demo)",
+      "observed": [
+        "6680b36e3a4a78942cd0e3f872b43b3866c8b6d2ac4cfc5f94ed90f53bca7f0f"
+      ],
+      "expected": "non-debug signer",
+      "location": "examples/artifacts/upstream-release-signed.aab",
+      "remediation": "Sign the artifact with the real upload/release key and ensure the release build type uses a release signingConfig.",
+      "details": {},
+      "artifact": "examples/artifacts/upstream-release-signed.aab",
+      "artifact_sha256": "fc4c86dff41a1475b20cb2ce37f4975c08934e74d0573aae5d8986980f815e87",
+      "waiver": null
+    },
+    {
+      "rule_id": "RG-ART-006",
+      "title": "Signer certificate is approved by policy allowlist",
+      "category": "signing",
+      "status": "PASS",
+      "severity": "blocker",
+      "default_severity": "blocker",
+      "blocking": false,
+      "message": "All 1 signer certificate(s) match android.allowed_signing_digests",
+      "observed": [
+        "6680b36e3a4a78942cd0e3f872b43b3866c8b6d2ac4cfc5f94ed90f53bca7f0f"
+      ],
+      "expected": [
+        "6680b36e3a4a78942cd0e3f872b43b3866c8b6d2ac4cfc5f94ed90f53bca7f0f"
+      ],
+      "location": "examples/artifacts/upstream-release-signed.aab",
+      "remediation": "Sign with the approved upload key, or add the reviewed signer certificate SHA-256 digest (hex, colons optional) to android.allowed_signing_digests in releasegate.toml.",
+      "details": {},
+      "artifact": "examples/artifacts/upstream-release-signed.aab",
+      "artifact_sha256": "fc4c86dff41a1475b20cb2ce37f4975c08934e74d0573aae5d8986980f815e87",
+      "waiver": null
+    },
+    {
+      "rule_id": "RG-ART-007",
+      "title": "APK uses a modern signature scheme when required",
+      "category": "signing",
+      "status": "SKIP",
+      "severity": "blocker",
+      "default_severity": "blocker",
+      "blocking": false,
+      "message": "Not applicable to AAB artifacts (JAR-signed upload bundles)",
+      "observed": null,
+      "expected": null,
+      "location": "examples/artifacts/upstream-release-signed.aab",
+      "remediation": null,
+      "details": {},
+      "artifact": "examples/artifacts/upstream-release-signed.aab",
+      "artifact_sha256": "fc4c86dff41a1475b20cb2ce37f4975c08934e74d0573aae5d8986980f815e87",
+      "waiver": null
+    },
+    {
+      "rule_id": "RG-ART-008",
+      "title": "AAB is used for Play production upload when required",
+      "category": "artifact",
+      "status": "PASS",
+      "severity": "blocker",
+      "default_severity": "blocker",
+      "blocking": false,
+      "message": "An .aab artifact is supplied for Play production as required by gate.play_aab_only",
+      "observed": null,
+      "expected": null,
+      "location": "examples/artifacts/upstream-release-signed.aab",
+      "remediation": "Build and submit the signed .aab (bundleRelease) for production, or disable gate.play_aab_only if the APK targets another distribution channel.",
+      "details": {},
+      "artifact": "examples/artifacts/upstream-release-signed.aab",
+      "artifact_sha256": "fc4c86dff41a1475b20cb2ce37f4975c08934e74d0573aae5d8986980f815e87",
+      "waiver": null
+    },
+    {
+      "rule_id": "RG-ART-010",
+      "title": "Flutter release artifact contains no debug/JIT kernel blob",
+      "category": "artifact",
+      "status": "SKIP",
+      "severity": "blocker",
+      "default_severity": "blocker",
+      "blocking": false,
+      "message": "Artifact is not a Flutter build (framework: native-android); check not applicable",
+      "observed": null,
+      "expected": null,
+      "location": "examples/artifacts/upstream-release-signed.aab",
+      "remediation": null,
+      "details": {},
+      "artifact": "examples/artifacts/upstream-release-signed.aab",
+      "artifact_sha256": "fc4c86dff41a1475b20cb2ce37f4975c08934e74d0573aae5d8986980f815e87",
+      "waiver": null
+    },
+    {
+      "rule_id": "RG-ART-011",
+      "title": "Artifact size is within budget",
+      "category": "size",
+      "status": "PASS",
+      "severity": "blocker",
+      "default_severity": "blocker",
+      "blocking": false,
+      "message": "AAB size 8.83 MiB is within the 200.0 MiB budget",
+      "observed": 8.83,
+      "expected": "<= 200.0 MiB",
+      "location": "examples/artifacts/upstream-release-signed.aab",
+      "remediation": "Shrink the artifact (R8, resource shrinking, WebP/vector assets, density/ABI splits, asset compression) or raise the configured budget after review.",
+      "details": {},
+      "artifact": "examples/artifacts/upstream-release-signed.aab",
+      "artifact_sha256": "fc4c86dff41a1475b20cb2ce37f4975c08934e74d0573aae5d8986980f815e87",
+      "waiver": null
+    },
+    {
+      "rule_id": "RG-ART-012",
+      "title": "Native libraries support 16 KB page sizes",
+      "category": "size",
+      "status": "PASS",
+      "severity": "warning",
+      "default_severity": "warning",
+      "blocking": false,
+      "message": "All 4 native library file(s) across arm64-v8a, armeabi-v7a, x86, x86_64 support 16 KB page sizes (minimum LOAD p_align 0x4000)",
+      "observed": {
+        "unaligned_libs": 0,
+        "total_libs": 4,
+        "min_load_align": 16384
+      },
+      "expected": null,
+      "location": "examples/artifacts/upstream-release-signed.aab",
+      "remediation": "Upgrade AGP and NDK to 16 KB-capable versions, set packaging jniLibs.useLegacyPackaging = false (default in current AGP), rebuild all .so files with -Wl,-z,max-page-size=16384, and verify with the 16 KB page-size tool.",
+      "details": {},
+      "artifact": "examples/artifacts/upstream-release-signed.aab",
+      "artifact_sha256": "fc4c86dff41a1475b20cb2ce37f4975c08934e74d0573aae5d8986980f815e87",
+      "waiver": null
+    },
+    {
+      "rule_id": "RG-ART-013",
+      "title": "Baseline profile is packaged in the artifact",
+      "category": "performance",
+      "status": "PASS",
+      "severity": "info",
+      "default_severity": "info",
+      "blocking": false,
+      "message": "Baseline profile entry found in artifact: BUNDLE-METADATA/com.android.tools.build.profiles/baseline.prof, BUNDLE-METADATA/com.android.tools.build.profiles/baseline.profm",
+      "observed": null,
+      "expected": null,
+      "location": "examples/artifacts/upstream-release-signed.aab",
+      "remediation": "Add androidx.baselineprofile generation for app startup journeys, or raise the severity of this rule if your performance program requires an app baseline.",
+      "details": {
+        "entries": [
+          "BUNDLE-METADATA/com.android.tools.build.profiles/baseline.prof",
+          "BUNDLE-METADATA/com.android.tools.build.profiles/baseline.profm"
+        ]
+      },
+      "artifact": "examples/artifacts/upstream-release-signed.aab",
+      "artifact_sha256": "fc4c86dff41a1475b20cb2ce37f4975c08934e74d0573aae5d8986980f815e87",
+      "waiver": null
+    },
+    {
+      "rule_id": "RG-ART-014",
+      "title": "No debug/test libraries are packaged in release",
+      "category": "optimization",
+      "status": "PASS",
+      "severity": "warning",
+      "default_severity": "warning",
+      "blocking": false,
+      "message": "No JUnit/AndroidX Test/MockK/LeakCanary/Chucker classes were found in release DEX",
+      "observed": null,
+      "expected": null,
+      "location": "examples/artifacts/upstream-release-signed.aab",
+      "remediation": "Move test, LeakCanary and Chucker dependencies to debugImplementation/testImplementation/androidTestImplementation and rebuild the release artifact.",
+      "details": {},
+      "artifact": "examples/artifacts/upstream-release-signed.aab",
+      "artifact_sha256": "fc4c86dff41a1475b20cb2ce37f4975c08934e74d0573aae5d8986980f815e87",
+      "waiver": null
+    },
+    {
+      "rule_id": "RG-ART-015",
+      "title": "No keystores, private keys or local config files are packaged",
+      "category": "security",
+      "status": "PASS",
+      "severity": "blocker",
+      "default_severity": "blocker",
+      "blocking": false,
+      "message": "No keystore, private-key or local configuration files are packaged",
+      "observed": null,
+      "expected": null,
+      "location": "examples/artifacts/upstream-release-signed.aab",
+      "remediation": "Remove the files from source sets/assets, add them to .gitignore, rotate any exposed credentials, and enforce a packaging exclude block in Gradle.",
+      "details": {},
+      "artifact": "examples/artifacts/upstream-release-signed.aab",
+      "artifact_sha256": "fc4c86dff41a1475b20cb2ce37f4975c08934e74d0573aae5d8986980f815e87",
+      "waiver": null
+    },
+    {
+      "rule_id": "RG-ART-016",
+      "title": "Artifact versionCode is newer than the last published release",
+      "category": "android-policy",
+      "status": "SKIP",
+      "severity": "blocker",
+      "default_severity": "blocker",
+      "blocking": false,
+      "message": "No android.last_published_version_code configured (or --last-published-version-code); cannot compare against the published release versionCode",
+      "observed": null,
+      "expected": null,
+      "location": "examples/artifacts/upstream-release-signed.aab",
+      "remediation": null,
+      "details": {},
+      "artifact": "examples/artifacts/upstream-release-signed.aab",
+      "artifact_sha256": "fc4c86dff41a1475b20cb2ce37f4975c08934e74d0573aae5d8986980f815e87",
+      "waiver": null
+    },
+    {
+      "rule_id": "RG-MAN-001",
+      "title": "Artifact manifest is not debuggable",
+      "category": "manifest",
+      "status": "PASS",
+      "severity": "blocker",
+      "default_severity": "blocker",
+      "blocking": false,
+      "message": "Packaged manifest is not debuggable (android:debuggable is absent or false)",
+      "observed": false,
+      "expected": false,
+      "location": "examples/artifacts/upstream-release-signed.aab",
+      "remediation": "Remove debug manifest overlays from the release variant, ensure debuggable is false, and rebuild the release artifact.",
+      "details": {},
+      "artifact": "examples/artifacts/upstream-release-signed.aab",
+      "artifact_sha256": "fc4c86dff41a1475b20cb2ce37f4975c08934e74d0573aae5d8986980f815e87",
+      "waiver": null
+    },
+    {
+      "rule_id": "RG-MAN-002",
+      "title": "Artifact manifest is not marked testOnly",
+      "category": "manifest",
+      "status": "PASS",
+      "severity": "blocker",
+      "default_severity": "blocker",
+      "blocking": false,
+      "message": "Packaged manifest is not marked testOnly",
+      "observed": false,
+      "expected": false,
+      "location": "examples/artifacts/upstream-release-signed.aab",
+      "remediation": "Build the real release variant; do not publish connected-test or instrumentation artifacts.",
+      "details": {},
+      "artifact": "examples/artifacts/upstream-release-signed.aab",
+      "artifact_sha256": "fc4c86dff41a1475b20cb2ce37f4975c08934e74d0573aae5d8986980f815e87",
+      "waiver": null
+    },
+    {
+      "rule_id": "RG-MAN-003",
+      "title": "Cleartext production traffic is disabled",
+      "category": "manifest",
+      "status": "PASS",
+      "severity": "blocker",
+      "default_severity": "blocker",
+      "blocking": false,
+      "message": "Cleartext production traffic is disabled by default for targetSdk 36",
+      "observed": false,
+      "expected": false,
+      "location": "examples/artifacts/upstream-release-signed.aab",
+      "remediation": "Remove usesCleartextTraffic=\"true\", serve endpoints over HTTPS, and target a current SDK. If debug HTTP access is needed, scope it to a debug-only networkSecurityConfig and do not ship it in release.",
+      "details": {},
+      "artifact": "examples/artifacts/upstream-release-signed.aab",
+      "artifact_sha256": "fc4c86dff41a1475b20cb2ce37f4975c08934e74d0573aae5d8986980f815e87",
+      "waiver": null
+    },
+    {
+      "rule_id": "RG-MAN-004",
+      "title": "Backup posture is reviewed",
+      "category": "privacy",
+      "status": "PASS",
+      "severity": "warning",
+      "default_severity": "warning",
+      "blocking": false,
+      "message": "allowBackup is enabled but scoped by dataExtractionRules, fullBackupContent; review the rules content for sensitive data",
+      "observed": {
+        "allowBackup": true,
+        "backup_rules": [
+          "dataExtractionRules",
+          "fullBackupContent"
+        ]
+      },
+      "expected": null,
+      "location": "examples/artifacts/upstream-release-signed.aab",
+      "remediation": "Set android:allowBackup=\"false\", or provide res/xml dataExtractionRules + fullBackupContent that exclude sensitive data. Set manifest.backup_policy = \"block\" to forbid allowBackup=true entirely, or \"allow\" to accept it.",
+      "details": {},
+      "artifact": "examples/artifacts/upstream-release-signed.aab",
+      "artifact_sha256": "fc4c86dff41a1475b20cb2ce37f4975c08934e74d0573aae5d8986980f815e87",
+      "waiver": null
+    },
+    {
+      "rule_id": "RG-MAN-005",
+      "title": "Exported components are protected or launcher-only",
+      "category": "manifest",
+      "status": "PASS",
+      "severity": "warning",
+      "default_severity": "warning",
+      "blocking": false,
+      "message": "No unprotected non-launcher exported components (2 exported component(s) are launcher or permission-protected)",
+      "observed": {
+        "unprotected": 0,
+        "exported_total": 2
+      },
+      "expected": null,
+      "location": "examples/artifacts/upstream-release-signed.aab",
+      "remediation": "Set android:exported=\"false\" where external access is unnecessary, protect exported components with a signature-level android:permission, validate all intent/data inputs, and waive only reviewed deep-link surfaces.",
+      "details": {},
+      "artifact": "examples/artifacts/upstream-release-signed.aab",
+      "artifact_sha256": "fc4c86dff41a1475b20cb2ce37f4975c08934e74d0573aae5d8986980f815e87",
+      "waiver": null
+    },
+    {
+      "rule_id": "RG-MAN-006",
+      "title": "Restricted permissions are reviewed",
+      "category": "privacy",
+      "status": "PASS",
+      "severity": "warning",
+      "default_severity": "warning",
+      "blocking": false,
+      "message": "No unreviewed restricted permissions among 4 packaged permission(s)",
+      "observed": null,
+      "expected": null,
+      "location": "examples/artifacts/upstream-release-signed.aab",
+      "remediation": "Remove unneeded restricted permissions from manifests and dependencies, or add approved permission names to permissions.review_allow in releasegate.toml with documented justification.",
+      "details": {
+        "reviewed_allowed": [],
+        "all_permissions": [
+          "android.permission.INTERNET",
+          "android.permission.ACCESS_NETWORK_STATE",
+          "android.permission.POST_NOTIFICATIONS",
+          "com.debk007.template.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+        ]
+      },
+      "artifact": "examples/artifacts/upstream-release-signed.aab",
+      "artifact_sha256": "fc4c86dff41a1475b20cb2ce37f4975c08934e74d0573aae5d8986980f815e87",
+      "waiver": null
+    },
+    {
+      "rule_id": "RG-MAN-007",
+      "title": "Denied permissions are absent",
+      "category": "privacy",
+      "status": "SKIP",
+      "severity": "blocker",
+      "default_severity": "blocker",
+      "blocking": false,
+      "message": "No permissions.deny configured; denied-permission check skipped",
+      "observed": null,
+      "expected": null,
+      "location": "examples/artifacts/upstream-release-signed.aab",
+      "remediation": null,
+      "details": {},
+      "artifact": "examples/artifacts/upstream-release-signed.aab",
+      "artifact_sha256": "fc4c86dff41a1475b20cb2ce37f4975c08934e74d0573aae5d8986980f815e87",
+      "waiver": null
+    },
+    {
+      "rule_id": "RG-MAN-008",
+      "title": "Permissions stay within policy allowlist when configured",
+      "category": "privacy",
+      "status": "SKIP",
+      "severity": "blocker",
+      "default_severity": "blocker",
+      "blocking": false,
+      "message": "No permissions.allow_only configured; allowlist check skipped",
+      "observed": null,
+      "expected": null,
+      "location": "examples/artifacts/upstream-release-signed.aab",
+      "remediation": null,
+      "details": {},
+      "artifact": "examples/artifacts/upstream-release-signed.aab",
+      "artifact_sha256": "fc4c86dff41a1475b20cb2ce37f4975c08934e74d0573aae5d8986980f815e87",
+      "waiver": null
+    },
+    {
+      "rule_id": "RG-MAN-009",
+      "title": "Network security config declared when policy requires it",
+      "category": "manifest",
+      "status": "SKIP",
+      "severity": "blocker",
+      "default_severity": "blocker",
+      "blocking": false,
+      "message": "manifest.require_network_security_config is false; network security config check skipped",
+      "observed": null,
+      "expected": null,
+      "location": "examples/artifacts/upstream-release-signed.aab",
+      "remediation": null,
+      "details": {},
+      "artifact": "examples/artifacts/upstream-release-signed.aab",
+      "artifact_sha256": "fc4c86dff41a1475b20cb2ce37f4975c08934e74d0573aae5d8986980f815e87",
+      "waiver": null
+    },
+    {
+      "rule_id": "RG-MAN-010",
+      "title": "Deep links do not use cleartext http scheme",
+      "category": "manifest",
+      "status": "PASS",
+      "severity": "warning",
+      "default_severity": "warning",
+      "blocking": false,
+      "message": "No intent-filter registers a cleartext http:// deep-link scheme",
+      "observed": null,
+      "expected": null,
+      "location": "examples/artifacts/upstream-release-signed.aab",
+      "remediation": "Switch deep links to https:// with android:autoVerify=\"true\" and assetlinks.json, or use a custom scheme only for internal navigation without sensitive parameters.",
+      "details": {},
+      "artifact": "examples/artifacts/upstream-release-signed.aab",
+      "artifact_sha256": "fc4c86dff41a1475b20cb2ce37f4975c08934e74d0573aae5d8986980f815e87",
+      "waiver": null
+    },
+    {
+      "rule_id": "RG-MAN-011",
+      "title": "Packaged target SDK meets Play/policy minimum",
+      "category": "android-policy",
+      "status": "PASS",
+      "severity": "blocker",
+      "default_severity": "blocker",
+      "blocking": false,
+      "message": "Packaged targetSdk 36 meets the policy minimum 36",
+      "observed": 36,
+      "expected": ">= 36",
+      "location": "examples/artifacts/upstream-release-signed.aab",
+      "remediation": "Raise targetSdk (and compileSdk) to at least the policy minimum, fix behavior changes, rebuild and retest. If the artifact targets a non-Play track, lower android.min_target_sdk only with documented approval.",
+      "details": {},
+      "artifact": "examples/artifacts/upstream-release-signed.aab",
+      "artifact_sha256": "fc4c86dff41a1475b20cb2ce37f4975c08934e74d0573aae5d8986980f815e87",
+      "waiver": null
+    },
+    {
+      "rule_id": "RG-MAN-012",
+      "title": "Packaged min SDK meets policy floor",
+      "category": "android-policy",
+      "status": "PASS",
+      "severity": "warning",
+      "default_severity": "warning",
+      "blocking": false,
+      "message": "Packaged minSdk 24 meets the policy floor 23",
+      "observed": 24,
+      "expected": ">= 23",
+      "location": "examples/artifacts/upstream-release-signed.aab",
+      "remediation": "Raise minSdk to the policy floor and verify library and device coverage, or adjust android.min_supported_sdk with product approval.",
+      "details": {},
+      "artifact": "examples/artifacts/upstream-release-signed.aab",
+      "artifact_sha256": "fc4c86dff41a1475b20cb2ce37f4975c08934e74d0573aae5d8986980f815e87",
+      "waiver": null
+    },
+    {
+      "rule_id": "RG-SEC-001",
+      "title": "No hardcoded secrets detected in artifact",
+      "category": "security",
+      "status": "PASS",
+      "severity": "blocker",
+      "default_severity": "blocker",
+      "blocking": false,
+      "message": "No hardcoded secrets matched built-in or custom patterns in manifest values, DEX strings, resources or text assets",
+      "observed": null,
+      "expected": null,
+      "location": "examples/artifacts/upstream-release-signed.aab",
+      "remediation": "Revoke and rotate the leaked credential immediately, remove it from source/history, and move the secret behind a backend or short-lived token exchange. Restrict API keys with provider allowlists and rebuild.",
+      "details": {
+        "scanned_text_files": 5
+      },
+      "artifact": "examples/artifacts/upstream-release-signed.aab",
+      "artifact_sha256": "fc4c86dff41a1475b20cb2ce37f4975c08934e74d0573aae5d8986980f815e87",
+      "waiver": null
+    },
+    {
+      "rule_id": "RG-SEC-002",
+      "title": "No insecure http:// endpoints referenced in artifact",
+      "category": "security",
+      "status": "PASS",
+      "severity": "warning",
+      "default_severity": "warning",
+      "blocking": false,
+      "message": "No non-allowlisted cleartext http:// endpoints were found in artifact strings/resources",
+      "observed": null,
+      "expected": null,
+      "location": "examples/artifacts/upstream-release-signed.aab",
+      "remediation": "Replace http:// endpoints with https://, remove dead cleartext URLs, or add reviewed non-runtime/namespace URLs to security.http_url_allowlist.",
+      "details": {},
+      "artifact": "examples/artifacts/upstream-release-signed.aab",
+      "artifact_sha256": "fc4c86dff41a1475b20cb2ce37f4975c08934e74d0573aae5d8986980f815e87",
+      "waiver": null
+    },
+    {
+      "rule_id": "RG-SEC-003",
+      "title": "No placeholder or development hosts in artifact",
+      "category": "security",
+      "status": "FAIL",
+      "severity": "warning",
+      "default_severity": "warning",
+      "blocking": false,
+      "message": "1 placeholder/development match(es) for patterns [localhost] in 1 source(s): base/dex/classes2.dex",
+      "observed": {
+        "patterns": [
+          "localhost"
+        ],
+        "matches": [
+          {
+            "pattern": "localhost",
+            "source": "base/dex/classes2.dex",
+            "occurrences": 1
+          }
+        ]
+      },
+      "expected": "no placeholder/dev hosts or values in release artifact",
+      "location": "examples/artifacts/upstream-release-signed.aab",
+      "remediation": "Replace placeholder values with the production configuration, inject environment values at build time from CI secrets, or narrow security.placeholder_patterns for intentional matches.",
+      "details": {
+        "matches": [
+          {
+            "pattern": "localhost",
+            "source": "base/dex/classes2.dex",
+            "occurrences": 1
+          }
+        ],
+        "total": 1
+      },
+      "artifact": "examples/artifacts/upstream-release-signed.aab",
+      "artifact_sha256": "fc4c86dff41a1475b20cb2ce37f4975c08934e74d0573aae5d8986980f815e87",
+      "waiver": null
+    },
+    {
+      "rule_id": "RG-SEC-004",
+      "title": "No blocked ad/analytics SDKs present",
+      "category": "privacy",
+      "status": "SKIP",
+      "severity": "blocker",
+      "default_severity": "blocker",
+      "blocking": false,
+      "message": "No privacy.blocked_trackers configured; blocked-SDK check skipped",
+      "observed": null,
+      "expected": null,
+      "location": "examples/artifacts/upstream-release-signed.aab",
+      "remediation": null,
+      "details": {},
+      "artifact": "examples/artifacts/upstream-release-signed.aab",
+      "artifact_sha256": "fc4c86dff41a1475b20cb2ce37f4975c08934e74d0573aae5d8986980f815e87",
+      "waiver": null
+    },
+    {
+      "rule_id": "RG-PLAY-001",
+      "title": "Artifact provides 64-bit native libraries for every 32-bit ABI",
+      "category": "play-policy",
+      "status": "PASS",
+      "severity": "blocker",
+      "default_severity": "blocker",
+      "blocking": false,
+      "message": "Native libraries satisfy the Google Play 64-bit requirement for packaged ABI(s): arm64-v8a, armeabi-v7a, x86, x86_64",
+      "observed": {
+        "abis": [
+          "arm64-v8a",
+          "armeabi-v7a",
+          "x86",
+          "x86_64"
+        ]
+      },
+      "expected": "64-bit ABI present for every packaged 32-bit ABI",
+      "location": "examples/artifacts/upstream-release-signed.aab",
+      "remediation": "Build native libraries/ABIs for arm64-v8a (and x86_64 if x86 is shipped), include them in the app bundle, and remove 32-bit-only dependencies. Java/Kotlin-only apps are compatible by default.",
+      "details": {
+        "policy": {
+          "source": "Google Play technical quality requirements: 64-bit support",
+          "url": "https://support.google.com/googleplay/android-developer/answer/17492799?hl=en"
+        }
+      },
+      "artifact": "examples/artifacts/upstream-release-signed.aab",
+      "artifact_sha256": "fc4c86dff41a1475b20cb2ce37f4975c08934e74d0573aae5d8986980f815e87",
+      "waiver": null
+    },
+    {
+      "rule_id": "RG-PLAY-002",
+      "title": "DEX code optimization meets Google Play thresholds when DEX code exceeds the size threshold",
+      "category": "play-policy",
+      "status": "PASS",
+      "severity": "blocker",
+      "default_severity": "blocker",
+      "blocking": false,
+      "message": "DEX code optimization meets the 25% minimum for 3 supplied metric(s) (obfuscation_percent=31%, optimization_percent=28%, shrinking_percent=26%); DEX size 24.36 MiB (app threshold 10 MB, upcoming requirement effective 2027-02-15 (treated as blocking by play_policy.enforce_upcoming=true))",
+      "observed": {
+        "dex_size_mb": 24.36,
+        "metrics": {
+          "obfuscation_percent": 31.0,
+          "optimization_percent": 28.0,
+          "shrinking_percent": 26.0
+        }
+      },
+      "expected": ">= 25% for each supplied metric",
+      "location": "examples/artifacts/upstream-release-signed.aab",
+      "remediation": "Enable R8 minification and resource shrinking, remove keep rules that block optimization, then verify DEX metrics in Play Console App Bundle Explorer and record obfuscation_percent, optimization_percent and shrinking_percent (>= 25% each for available metrics) in play-policy.json dex_optimization.",
+      "details": {
+        "policy": {
+          "source": "Google Play Product Requirements: DEX code optimization",
+          "url": "https://support.google.com/googleplay/android-developer/answer/18852573?hl=en",
+          "effective_date": "2027-02-15",
+          "enforced": true
+        },
+        "app_type": "app",
+        "dex_size_mb": 24.36,
+        "threshold_mb": 10.0,
+        "min_metric_percent": 25.0,
+        "enforcement": "upcoming requirement effective 2027-02-15 (treated as blocking by play_policy.enforce_upcoming=true)",
+        "metrics": {
+          "obfuscation_percent": 31.0,
+          "optimization_percent": 28.0,
+          "shrinking_percent": 26.0
+        }
+      },
+      "artifact": "examples/artifacts/upstream-release-signed.aab",
+      "artifact_sha256": "fc4c86dff41a1475b20cb2ce37f4975c08934e74d0573aae5d8986980f815e87",
+      "waiver": null
+    },
+    {
+      "rule_id": "RG-PLAY-007",
+      "title": "Data safety, privacy policy, ads and account-deletion declarations are complete and consistent",
+      "category": "play-policy",
+      "status": "PASS",
+      "severity": "blocker",
+      "default_severity": "blocker",
+      "blocking": false,
+      "message": "Data safety declarations are complete and consistent: completed=true, HTTPS privacy policy, contains_ads=false (ad SDKs detected: none)",
+      "observed": {
+        "contains_ads": false,
+        "ad_sdks_detected": [],
+        "has_user_sign_in": false
+      },
+      "expected": "completed=true, HTTPS privacy_policy_url, contains_ads consistent with detected ad SDKs",
+      "location": "examples/evidence/play-policy.json",
+      "remediation": "Complete the Data safety form in Play Console, declare whether the app contains ads consistently with its ad SDKs, host an HTTPS privacy policy URL, and for apps with user accounts provide an in-app deletion path plus a public web deletion URL. Record these in play-policy.json data_safety.",
+      "details": {
+        "policy": {
+          "source": "Google Play User Data, Data safety and account deletion policy",
+          "url": "https://support.google.com/googleplay/android-developer/answer/9888076"
+        },
+        "ad_sdks_detected": []
+      },
+      "artifact": "examples/artifacts/upstream-release-signed.aab",
+      "artifact_sha256": "fc4c86dff41a1475b20cb2ce37f4975c08934e74d0573aae5d8986980f815e87",
+      "waiver": null
+    },
+    {
+      "rule_id": "RG-ART-009",
+      "title": "Multiple artifacts describe the same release",
+      "category": "artifact",
+      "status": "SKIP",
+      "severity": "blocker",
+      "default_severity": "blocker",
+      "blocking": false,
+      "message": "Need at least two readable artifacts to compare",
+      "observed": null,
+      "expected": null,
+      "location": null,
+      "remediation": null,
+      "details": {},
+      "artifact": null,
+      "artifact_sha256": null,
+      "waiver": null
+    },
+    {
+      "rule_id": "RG-DRF-001",
+      "title": "Artifact applicationId matches project source",
+      "category": "drift",
+      "status": "PASS",
+      "severity": "blocker",
+      "default_severity": "blocker",
+      "blocking": false,
+      "message": "Artifact applicationId com.debk007.template matches source (module :app)",
+      "observed": "com.debk007.template",
+      "expected": [
+        "com.debk007.template"
+      ],
+      "location": "examples/artifacts/upstream-release-signed.aab",
+      "remediation": "Rebuild the artifact from the audited project state and variant, or pass the matching module/flavor checkout. If the value is computed dynamically so static resolution fails, document the variant explicitly.",
+      "details": {
+        "module": ":app"
+      },
+      "artifact": "examples/artifacts/upstream-release-signed.aab",
+      "artifact_sha256": "fc4c86dff41a1475b20cb2ce37f4975c08934e74d0573aae5d8986980f815e87",
+      "waiver": null
+    },
+    {
+      "rule_id": "RG-DRF-002",
+      "title": "Artifact versionCode matches project source",
+      "category": "drift",
+      "status": "PASS",
+      "severity": "blocker",
+      "default_severity": "blocker",
+      "blocking": false,
+      "message": "Artifact versionCode 1 matches source (module :app)",
+      "observed": 1,
+      "expected": [
+        1
+      ],
+      "location": "examples/artifacts/upstream-release-signed.aab",
+      "remediation": "Make versionCode statically resolvable in build.gradle(.kts) (or pass a matching source checkout) and rebuild so the artifact carries the reviewed version code.",
+      "details": {
+        "module": ":app"
+      },
+      "artifact": "examples/artifacts/upstream-release-signed.aab",
+      "artifact_sha256": "fc4c86dff41a1475b20cb2ce37f4975c08934e74d0573aae5d8986980f815e87",
+      "waiver": null
+    },
+    {
+      "rule_id": "RG-DRF-003",
+      "title": "Artifact versionName matches project source",
+      "category": "drift",
+      "status": "PASS",
+      "severity": "warning",
+      "default_severity": "warning",
+      "blocking": false,
+      "message": "Artifact versionName 1.0 matches source (module :app)",
+      "observed": "1.0",
+      "expected": [
+        "1.0"
+      ],
+      "location": "examples/artifacts/upstream-release-signed.aab",
+      "remediation": "Rebuild from the audited commit or align versionName in the module's defaultConfig/flavors.",
+      "details": {
+        "module": ":app"
+      },
+      "artifact": "examples/artifacts/upstream-release-signed.aab",
+      "artifact_sha256": "fc4c86dff41a1475b20cb2ce37f4975c08934e74d0573aae5d8986980f815e87",
+      "waiver": null
+    },
+    {
+      "rule_id": "RG-DRF-004",
+      "title": "Artifact SDK levels match project source",
+      "category": "drift",
+      "status": "PASS",
+      "severity": "warning",
+      "default_severity": "warning",
+      "blocking": false,
+      "message": "Artifact SDK levels (minSdk 24, targetSdk 36) match source (module :app)",
+      "observed": {
+        "min_sdk": 24,
+        "target_sdk": 36
+      },
+      "expected": {
+        "min_sdk": [
+          24
+        ],
+        "target_sdk": [
+          36
+        ]
+      },
+      "location": "examples/artifacts/upstream-release-signed.aab",
+      "remediation": "Rebuild the artifact from the audited source and selected flavor, and verify the targetSdk reported by the build matches releasegate.toml policy expectations.",
+      "details": {},
+      "artifact": "examples/artifacts/upstream-release-signed.aab",
+      "artifact_sha256": "fc4c86dff41a1475b20cb2ce37f4975c08934e74d0573aae5d8986980f815e87",
+      "waiver": null
+    },
+    {
+      "rule_id": "RG-EVD-001",
+      "title": "Test evidence is provided when required and all tests pass",
+      "category": "evidence",
+      "status": "PASS",
+      "severity": "blocker",
+      "default_severity": "blocker",
+      "blocking": false,
+      "message": "Test evidence passed: 12 test(s) in 2 suite(s), 1 skipped, 0 failures, 0 errors",
+      "observed": {
+        "tests": 12,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 1
+      },
+      "expected": null,
+      "location": null,
+      "remediation": "Run ./gradlew testReleaseUnitTest (and connectedAndroidTest as needed) and pass the XML reports with --test-report '**/build/test-results/**/*.xml', or set evidence.require_test_report=false only with explicit risk acceptance.",
+      "details": {
+        "provided": true,
+        "paths": [
+          "examples/evidence/junit.xml"
+        ],
+        "suites": 2,
+        "tests": 12,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 1,
+        "failed_cases": [],
+        "parse_errors": []
+      },
+      "artifact": null,
+      "artifact_sha256": null,
+      "waiver": null
+    },
+    {
+      "rule_id": "RG-EVD-002",
+      "title": "Code coverage meets threshold when required",
+      "category": "evidence",
+      "status": "PASS",
+      "severity": "blocker",
+      "default_severity": "blocker",
+      "blocking": false,
+      "message": "Line coverage 86.60% meets the required 80.0% (84 covered, 13 missed)",
+      "observed": 86.6,
+      "expected": ">= 80.0%",
+      "location": null,
+      "remediation": "Generate a JaCoCo XML report, add tests for uncovered critical paths, pass --coverage-xml path, or set evidence.min_coverage_percent / evidence.require_coverage to match your policy.",
+      "details": {
+        "provided": true,
+        "paths": [
+          "examples/evidence/jacoco.xml"
+        ],
+        "line_covered": 84,
+        "line_missed": 13,
+        "branch_covered": 27,
+        "branch_missed": 9,
+        "line_percent": 86.6,
+        "branch_percent": 75.0,
+        "parse_errors": []
+      },
+      "artifact": null,
+      "artifact_sha256": null,
+      "waiver": null
+    },
+    {
+      "rule_id": "RG-EVD-003",
+      "title": "R8 mapping is archived when required",
+      "category": "evidence",
+      "status": "PASS",
+      "severity": "blocker",
+      "default_severity": "blocker",
+      "blocking": false,
+      "message": "R8 mapping archived (explicit): examples/evidence/mapping.txt (5 class mappings, 672 bytes)",
+      "observed": {
+        "path": "examples/evidence/mapping.txt",
+        "class_mappings": 5
+      },
+      "expected": null,
+      "location": null,
+      "remediation": "Pass --mapping app/build/outputs/mapping/release/mapping.txt (or place it where auto-discovery finds it) and persist it with the release artifact, or set evidence.require_mapping=false for non-minified builds.",
+      "details": {
+        "path": "examples/evidence/mapping.txt",
+        "source": "explicit",
+        "found": true,
+        "valid": true,
+        "size_bytes": 672,
+        "class_mappings": 5,
+        "total_lines": 16,
+        "error": null
+      },
+      "artifact": null,
+      "artifact_sha256": null,
+      "waiver": null
+    },
+    {
+      "rule_id": "RG-EVD-004",
+      "title": "Release approval is valid and bound to artifact digest",
+      "category": "governance",
+      "status": "PASS",
+      "severity": "blocker",
+      "default_severity": "blocker",
+      "blocking": false,
+      "message": "Release approved by release-captain@example.com at 2026-12-20T10:34:35Z for track 'production', bound to 1 artifact digest(s)",
+      "observed": {
+        "approver": "release-captain@example.com",
+        "approved_at": "2026-12-20T10:34:35Z",
+        "track": "production",
+        "artifact_sha256": [
+          "fc4c86dff41a1475b20cb2ce37f4975c08934e74d0573aae5d8986980f815e87"
+        ]
+      },
+      "expected": null,
+      "location": null,
+      "remediation": "Write a release-evidence JSON with schema=1, approver, approved_at (UTC ISO-8601), track, artifact_sha256 (single digest or list) for the audited artifacts, smoke_tests and rollback_plan; pass it with --release-evidence.",
+      "details": {
+        "evidence_path": "/var/folders/vh/g7t9rqpx6ln1tcn6h6txkxsr0000gn/T/tmp.i2HqwmYd11/release-evidence.json"
+      },
+      "artifact": null,
+      "artifact_sha256": null,
+      "waiver": null
+    },
+    {
+      "rule_id": "RG-EVD-005",
+      "title": "Smoke-test and rollback evidence is valid",
+      "category": "governance",
+      "status": "PASS",
+      "severity": "blocker",
+      "default_severity": "blocker",
+      "blocking": false,
+      "message": "Smoke test passed (by qa-oncall@example.com at 2026-12-20T09:34:35Z) and rollback plan is documented",
+      "observed": {
+        "smoke_tests": {
+          "passed": true,
+          "performed_at": "2026-12-20T09:34:35Z",
+          "by": "qa-oncall@example.com",
+          "notes": "Cold start, list load and crash-free smoke on emulator and physical device."
+        },
+        "rollback_plan": "Halt staged rollout in Play Console, keep previous versionCode on the production track, and disable the new remote feature flag via kill switch."
+      },
+      "expected": null,
+      "location": null,
+      "remediation": "Record the smoke-test result (who ran it and when) and a concrete rollback plan (halt staged rollout, restore previous version code, feature-flag kill switch) in the release-evidence JSON.",
+      "details": {
+        "evidence_path": "/var/folders/vh/g7t9rqpx6ln1tcn6h6txkxsr0000gn/T/tmp.i2HqwmYd11/release-evidence.json"
+      },
+      "artifact": null,
+      "artifact_sha256": null,
+      "waiver": null
+    },
+    {
+      "rule_id": "RG-PLAY-003",
+      "title": "Zero-Tap Sign-In restoration is supported by sign-in apps",
+      "category": "play-policy",
+      "status": "SKIP",
+      "severity": "blocker",
+      "default_severity": "blocker",
+      "blocking": false,
+      "message": "No user sign-in detected or declared; the Zero-Tap Sign-In restoration requirement does not apply (declare has_user_sign_in=true in play-policy.json for cross-platform or externally provided auth)",
+      "observed": null,
+      "expected": null,
+      "location": null,
+      "remediation": null,
+      "details": {
+        "policy": {
+          "source": "Google Play technical quality requirements: Zero-Tap Sign-In restoration",
+          "url": "https://support.google.com/googleplay/android-developer/answer/17492799?hl=en",
+          "effective_date": "2027-04-01",
+          "docs": "https://developer.android.com/identity/sign-in/restore-credentials",
+          "enforced": true
+        },
+        "basis": "play-policy.json has_user_sign_in"
+      },
+      "artifact": null,
+      "artifact_sha256": null,
+      "waiver": null
+    },
+    {
+      "rule_id": "RG-PLAY-004",
+      "title": "Android vitals bad-behavior thresholds are within Google Play limits",
+      "category": "play-policy",
+      "status": "PASS",
+      "severity": "blocker",
+      "default_severity": "blocker",
+      "blocking": false,
+      "message": "Android vitals are within Google Play thresholds: user-perceived crash rate 0.41% <= 1.09%, user-perceived ANR rate 0.09% <= 0.47%, excessive partial wake lock rate 1.6% <= 5%",
+      "observed": {
+        "metrics": {
+          "user_perceived_crash_rate_percent": {
+            "label": "user-perceived crash rate",
+            "value_percent": 0.41,
+            "threshold_percent": 1.09
+          },
+          "user_perceived_anr_rate_percent": {
+            "label": "user-perceived ANR rate",
+            "value_percent": 0.09,
+            "threshold_percent": 0.47
+          },
+          "excessive_partial_wake_lock_rate_percent": {
+            "label": "excessive partial wake lock rate",
+            "value_percent": 1.6,
+            "threshold_percent": 5.0
+          }
+        }
+      },
+      "expected": {
+        "user_perceived_crash_rate_percent": 1.09,
+        "user_perceived_anr_rate_percent": 0.47,
+        "excessive_partial_wake_lock_rate_percent": 5.0
+      },
+      "location": "examples/evidence/play-policy.json",
+      "remediation": "Inspect Android vitals in Play Console or the Developer Reporting API, fix top crashes/ANRs/wake-lock issues, and pass play-policy.json vitals metrics to the gate (or require them with play_policy.require_vitals).",
+      "details": {
+        "policy": {
+          "source": "Google Play technical quality requirements: Core vitals and stability",
+          "url": "https://support.google.com/googleplay/android-developer/answer/17492799?hl=en"
+        },
+        "thresholds": {
+          "user_perceived_crash_rate_percent": 1.09,
+          "user_perceived_anr_rate_percent": 0.47,
+          "excessive_partial_wake_lock_rate_percent": 5.0
+        },
+        "metrics": {
+          "user_perceived_crash_rate_percent": {
+            "label": "user-perceived crash rate",
+            "value_percent": 0.41,
+            "threshold_percent": 1.09
+          },
+          "user_perceived_anr_rate_percent": {
+            "label": "user-perceived ANR rate",
+            "value_percent": 0.09,
+            "threshold_percent": 0.47
+          },
+          "excessive_partial_wake_lock_rate_percent": {
+            "label": "excessive partial wake lock rate",
+            "value_percent": 1.6,
+            "threshold_percent": 5.0
+          }
+        },
+        "observed_over_days": 7
+      },
+      "artifact": null,
+      "artifact_sha256": null,
+      "waiver": null
+    },
+    {
+      "rule_id": "RG-PLAY-005",
+      "title": "Memory usage and bitmap P90 metrics meet Google Play product requirement thresholds",
+      "category": "play-policy",
+      "status": "PASS",
+      "severity": "blocker",
+      "default_severity": "blocker",
+      "blocking": false,
+      "message": "All 4 memory observation(s) are within Google Play P90 thresholds for apps: foreground anonymous_rss_plus_swap_p90_mb 1280 <= 2048 MB; background anonymous_rss_plus_swap_p90_mb 640 <= 1024 MB; background bitmap_p90_mb 120 <= 200 MB; cached bitmap_p90_mb 180 <= 400 MB (upcoming requirement effective 2027-02-15 (treated as blocking by play_policy.enforce_upcoming=true))",
+      "observed": {
+        "observations": [
+          {
+            "entry": 1,
+            "metric": "anonymous_rss_plus_swap_p90_mb",
+            "app_state": "foreground",
+            "ram_tier_gb": 4,
+            "value_mb": 1280.0,
+            "limit_mb": 2048.0
+          },
+          {
+            "entry": 2,
+            "metric": "anonymous_rss_plus_swap_p90_mb",
+            "app_state": "background",
+            "ram_tier_gb": 4,
+            "value_mb": 640.0,
+            "limit_mb": 1024.0
+          },
+          {
+            "entry": 2,
+            "metric": "bitmap_p90_mb",
+            "app_state": "background",
+            "ram_tier_gb": 4,
+            "value_mb": 120.0,
+            "limit_mb": 200.0
+          },
+          {
+            "entry": 3,
+            "metric": "bitmap_p90_mb",
+            "app_state": "cached",
+            "ram_tier_gb": null,
+            "value_mb": 180.0,
+            "limit_mb": 400.0
+          }
+        ],
+        "not_applicable": []
+      },
+      "expected": "Anonymous RSS+Swap and bitmap P90 values within Play threshold tables",
+      "location": "examples/evidence/play-policy.json",
+      "remediation": "Release bitmaps in non-foreground states, avoid leaks/static references, use lifecycle-aware components and profile memory with Perfetto/heap dumps. Record the latest Android vitals P90 memory observations in play-policy.json memory_usage, or require them with play_policy.require_memory_metrics.",
+      "details": {
+        "policy": {
+          "source": "Google Play Product Requirements: Memory usage optimization",
+          "url": "https://support.google.com/googleplay/android-developer/answer/18852573?hl=en",
+          "effective_date": "2027-02-15",
+          "enforced": true
+        },
+        "enforcement": "upcoming requirement effective 2027-02-15 (treated as blocking by play_policy.enforce_upcoming=true)",
+        "app_type": "app",
+        "observations": [
+          {
+            "entry": 1,
+            "metric": "anonymous_rss_plus_swap_p90_mb",
+            "app_state": "foreground",
+            "ram_tier_gb": 4,
+            "value_mb": 1280.0,
+            "limit_mb": 2048.0
+          },
+          {
+            "entry": 2,
+            "metric": "anonymous_rss_plus_swap_p90_mb",
+            "app_state": "background",
+            "ram_tier_gb": 4,
+            "value_mb": 640.0,
+            "limit_mb": 1024.0
+          },
+          {
+            "entry": 2,
+            "metric": "bitmap_p90_mb",
+            "app_state": "background",
+            "ram_tier_gb": 4,
+            "value_mb": 120.0,
+            "limit_mb": 200.0
+          },
+          {
+            "entry": 3,
+            "metric": "bitmap_p90_mb",
+            "app_state": "cached",
+            "ram_tier_gb": null,
+            "value_mb": 180.0,
+            "limit_mb": 400.0
+          }
+        ],
+        "not_applicable": []
+      },
+      "artifact": null,
+      "artifact_sha256": null,
+      "waiver": null
+    },
+    {
+      "rule_id": "RG-PLAY-006",
+      "title": "Google Play Developer Policy attestations are present, compliant and fresh",
+      "category": "play-policy",
+      "status": "PASS",
+      "severity": "blocker",
+      "default_severity": "blocker",
+      "blocking": false,
+      "message": "All 13 required Google Play Developer Policy attestations are compliant, owned and fresh",
+      "observed": {
+        "areas": [
+          "restricted_content",
+          "impersonation",
+          "intellectual_property",
+          "user_data_privacy",
+          "permissions_sensitive_apis",
+          "device_network_abuse",
+          "deceptive_behavior_misrepresentation",
+          "sdk_requirements",
+          "payments_subscriptions",
+          "ads",
+          "store_listing_metadata_content_ratings",
+          "spam_functionality_ux",
+          "malware_unwanted_software_ad_fraud"
+        ],
+        "target_audience": "general"
+      },
+      "expected": "current compliant attestations for all required areas",
+      "location": "examples/evidence/play-policy.json",
+      "remediation": "Review the policy areas at play.google/developer-content-policy, complete the Play Console declarations, and record each area in play-policy.json attestations with compliant=true, owner and reviewed_at. Enable play_policy.require_policy_attestations=true in production to make the evidence mandatory.",
+      "details": {
+        "policy": {
+          "source": "Google Play Developer Policy Center",
+          "url": "https://play.google/developer-content-policy/",
+          "areas": {
+            "ads": {
+              "title": "Ads policy and Families self-certified ads SDK requirements",
+              "url": "https://support.google.com/googleplay/android-developer/answer/9857753"
+            },
+            "deceptive_behavior_misrepresentation": {
+              "title": "Deceptive behavior and misrepresentation",
+              "url": "https://support.google.com/googleplay/android-developer/answer/9888077"
+            },
+            "device_network_abuse": {
+              "title": "Device and network abuse",
+              "url": "https://support.google.com/googleplay/android-developer/answer/9888379"
+            },
+            "families": {
+              "title": "Families policy (required when target audience includes children)",
+              "url": "https://support.google.com/googleplay/android-developer/answer/9893335"
+            },
+            "impersonation": {
+              "title": "Impersonation",
+              "url": "https://support.google.com/googleplay/android-developer/answer/9888374"
+            },
+            "intellectual_property": {
+              "title": "Intellectual property",
+              "url": "https://support.google.com/googleplay/android-developer/answer/9888072"
+            },
+            "malware_unwanted_software_ad_fraud": {
+              "title": "Malware, mobile unwanted software, ad fraud and social engineering",
+              "url": "https://support.google.com/googleplay/android-developer/answer/9888380"
+            },
+            "payments_subscriptions": {
+              "title": "Payments and subscriptions (Google Play Billing)",
+              "url": "https://support.google.com/googleplay/android-developer/answer/9858738"
+            },
+            "permissions_sensitive_apis": {
+              "title": "Permissions and APIs that access sensitive information",
+              "url": "https://support.google.com/googleplay/android-developer/answer/12579724"
+            },
+            "restricted_content": {
+              "title": "Restricted content (child endangerment, inappropriate/age-restricted content, financial services, gambling, illegal activities, UGC, health, blockchain, AI-generated content)",
+              "url": "https://support.google.com/googleplay/android-developer/topic/9877466"
+            },
+            "sdk_requirements": {
+              "title": "Use of SDKs in apps / SDK requirements",
+              "url": "https://support.google.com/googleplay/android-developer/answer/13323374"
+            },
+            "spam_functionality_ux": {
+              "title": "Spam, functionality, content and user experience",
+              "url": "https://support.google.com/googleplay/android-developer/answer/9898783"
+            },
+            "store_listing_metadata_content_ratings": {
+              "title": "Store listing, metadata, content ratings and ratings/reviews",
+              "url": "https://support.google.com/googleplay/android-developer/answer/9898842"
+            },
+            "user_data_privacy": {
+              "title": "User data, Data safety and account deletion",
+              "url": "https://support.google.com/googleplay/android-developer/answer/9888076"
+            }
+          }
+        },
+        "required_areas": [
+          "restricted_content",
+          "impersonation",
+          "intellectual_property",
+          "user_data_privacy",
+          "permissions_sensitive_apis",
+          "device_network_abuse",
+          "deceptive_behavior_misrepresentation",
+          "sdk_requirements",
+          "payments_subscriptions",
+          "ads",
+          "store_listing_metadata_content_ratings",
+          "spam_functionality_ux",
+          "malware_unwanted_software_ad_fraud"
+        ]
+      },
+      "artifact": null,
+      "artifact_sha256": null,
+      "waiver": null
+    },
+    {
+      "rule_id": "RG-EVD-006",
+      "title": "Policy waivers are valid and unexpired",
+      "category": "governance",
+      "status": "PASS",
+      "severity": "blocker",
+      "default_severity": "blocker",
+      "blocking": false,
+      "message": "All 1 waiver(s) are valid and unexpired (1 failed finding(s) waived)",
+      "observed": null,
+      "expected": null,
+      "location": null,
+      "remediation": "Fix or remove invalid/expired waivers in releasegate.toml. Add an owner, reason and future expiry date; for hard-blocker rules in gate.unwaivable_rules fix the underlying finding instead.",
+      "details": {
+        "valid_waivers": 1,
+        "applied": [
+          {
+            "rule": "RG-SRC-011",
+            "owner": "release-captain@example.com",
+            "reason": "Demo waiver: upstream sample predates edge-to-edge/WindowInsets migration; tracked upstream",
+            "expires": "2027-06-30",
+            "artifact": null,
+            "finding_message": "No edge-to-edge/window-insets handling signals found in main sources/resources for source targetSdk 36: scanned 17 Kotlin/Java file(s), 0 layout XML and 3 values XML; Android 15+ draws the app under system bars, so content may overlap status/navigation bars"
+          }
+        ]
+      },
+      "artifact": null,
+      "artifact_sha256": null,
+      "waiver": null
+    }
+  ],
+  "waivers": [
+    {
+      "rule": "RG-SRC-011",
+      "reason": "Demo waiver: upstream sample predates edge-to-edge/WindowInsets migration; tracked upstream",
+      "owner": "release-captain@example.com",
+      "expires": "2027-06-30",
+      "artifact_sha256": null
+    }
+  ],
+  "disabled_rules": [],
+  "evidence_inputs": {
+    "test_evidence": {
+      "provided": true,
+      "paths": [
+        "examples/evidence/junit.xml"
+      ],
+      "suites": 2,
+      "tests": 12,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 1,
+      "failed_cases": [],
+      "parse_errors": []
+    },
+    "coverage_evidence": {
+      "provided": true,
+      "paths": [
+        "examples/evidence/jacoco.xml"
+      ],
+      "line_covered": 84,
+      "line_missed": 13,
+      "branch_covered": 27,
+      "branch_missed": 9,
+      "line_percent": 86.6,
+      "branch_percent": 75.0,
+      "parse_errors": []
+    },
+    "mapping_evidence": {
+      "path": "examples/evidence/mapping.txt",
+      "source": "explicit",
+      "found": true,
+      "valid": true,
+      "size_bytes": 672,
+      "class_mappings": 5,
+      "total_lines": 16,
+      "error": null
+    },
+    "approval_evidence": {
+      "provided": true,
+      "path": "/var/folders/vh/g7t9rqpx6ln1tcn6h6txkxsr0000gn/T/tmp.i2HqwmYd11/release-evidence.json",
+      "exists": true,
+      "parse_error": null
+    },
+    "play_policy_evidence": {
+      "provided": true,
+      "path": "examples/evidence/play-policy.json",
+      "exists": true,
+      "parse_error": null,
+      "valid": true
+    },
+    "source_only": false,
+    "requested_artifacts": [
+      "examples/artifacts/upstream-release-signed.aab"
+    ],
+    "requested_artifact_args": [
+      "examples/artifacts/upstream-release-signed.aab"
+    ]
+  },
+  "errors": []
+}

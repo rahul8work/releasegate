@@ -1,0 +1,47 @@
+# ReleaseGate example policy for the upstream sample project
+# (its-me-debk007/kotlin-android-mvvm-template, commit 08d1c31).
+#
+# This policy pins the expected applicationId and the demo release signing
+# certificate, and requires an AAB for Play production. Everything else uses
+# the built-in 2026.12 defaults. Copy it and adjust to your own app.
+
+schema = 1
+policy_pack_version = "2026.12"
+
+[gate]
+track = "production"
+fail_on_warnings = false
+require_artifact = true
+require_project = false
+play_aab_only = true
+
+[android]
+min_target_sdk = 36
+min_supported_sdk = 23
+min_version_code = 1
+max_version_code = 2100000000
+allowed_application_ids = ["com.debk007.template"]
+# SHA-256 of the demo release certificate CN=ReleaseGate Demo (see docs/upstream-sample.md).
+# Replace with your own upload-key certificate digest (colons optional).
+allowed_signing_digests = ["6680b36e3a4a78942cd0e3f872b43b3866c8b6d2ac4cfc5f94ed90f53bca7f0f"]
+require_16kb_alignment = true
+
+[manifest]
+backup_policy = "warn"
+require_network_security_config = false
+
+[evidence]
+require_test_report = false
+require_coverage = false
+require_mapping = false
+require_release_approval = false
+
+# The upstream sample was built before edge-to-edge/insets hardening: its targetSdk 36 sources
+# contain no edge-to-edge or WindowInsets handling signals, so RG-SRC-011 blocks it by default.
+# This time-boxed waiver documents the accepted risk for the checked-in demo artifact only.
+# Remove this block to see the gate BLOCK the signed AAB with RG-SRC-011.
+[[waivers]]
+rule = "RG-SRC-011"
+reason = "Demo waiver: upstream sample predates edge-to-edge/WindowInsets migration; tracked upstream"
+owner = "release-captain@example.com"
+expires = "2027-06-30"

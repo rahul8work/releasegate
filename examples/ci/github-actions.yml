@@ -1,0 +1,153 @@
+# ReleaseGate example for GitHub Actions.
+#
+# Two integration styles are shown:
+#   1. Use the bundled composite action (publish this repository as your-org/releasegate@v1,
+#      or reference a checked-out copy with `uses: ./releasegate-tool`).
+#   2. Run the launcher directly inside a normal shell step (no marketplace action needed).
+#
+# Copy the relevant steps into your Android app repository. The build step is
+# illustrative; replace Gradle tasks, signing secrets and artifact paths with yours.
+
+name: Android Release Gate
+
+on:
+  workflow_dispatch:
+    inputs:
+      track:
+        description: "Release track"
+        type: choice
+        default: production
+        options: [internal, alpha, beta, production]
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: read
+  security-events: write   # required only for uploading SARIF to code scanning
+
+jobs:
+  release-gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout app
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Build release candidate and run tests
+        env:
+          RELEASE_STORE_FILE: ${{ secrets.RELEASE_STORE_FILE }}
+          RELEASE_STORE_PASSWORD: ${{ secrets.RELEASE_STORE_PASSWORD }}
+          RELEASE_KEY_ALIAS: ${{ secrets.RELEASE_KEY_ALIAS }}
+          RELEASE_KEY_PASSWORD: ${{ secrets.RELEASE_KEY_PASSWORD }}
+        run: |
+          # Replace with your variant's tasks. Keep generated evidence for the gate step.
+          ./gradlew --no-daemon :app:bundleRelease :app:testReleaseUnitTest
+          # Optional illustrative JaCoCo XML task: :app:createReleaseUnitTestCoverageReport
+          # Optional R8 mapping: auto-discovered from app/build/outputs/mapping/release/mapping.txt
+
+      - name: "Checkout ReleaseGate tool (needed for both styles below)"
+        uses: actions/checkout@v4
+        with:
+          repository: your-org/releasegate   # replace with your fork/org
+          ref: v1.0.0
+          path: releasegate-tool
+
+      - name: Generate release approval evidence (optional, for strict production policy)
+        # Only needed when [evidence] require_release_approval = true.
+        # In a real workflow, build this JSON from your change-management/approval system
+        # and protect the job with a GitHub Environment required reviewer.
+        env:
+          ARTIFACT: app/build/outputs/bundle/release/app-release.aab
+          TRACK: ${{ inputs.track || 'production' }}
+        run: |
+          python3 - <<'PY' > release-evidence.json
+          import hashlib, json, os
+          from datetime import datetime, timedelta, timezone
+          now = datetime.now(timezone.utc)
+          ts = lambda d: (now - d).isoformat(timespec="seconds").replace("+00:00", "Z")
+          path = os.environ["ARTIFACT"]
+          with open(path, "rb") as fh:
+              digest = hashlib.sha256(fh.read()).hexdigest()
+          print(json.dumps({
+              "schema": 1,
+              "approver": os.environ.get("GITHUB_ACTOR", "ci") + "@users.noreply.github.com",
+              "approved_at": ts(timedelta(minutes=5)),
+              "track": os.environ["TRACK"],
+              "artifact_sha256": [digest],
+              "ticket": os.environ.get("GITHUB_REF_NAME", "unknown"),
+              "smoke_tests": {
+                  "passed": True,
+                  "performed_at": ts(timedelta(minutes=10)),
+                  "by": "ci-smoke@example.com",
+              },
+              "rollback_plan": "Halt staged rollout in Play Console and keep the previous production release active.",
+          }, indent=2))
+          PY
+
+      - name: "ReleaseGate (style 1: composite action, Markdown report + SARIF)"
+        id: gate
+        uses: ./releasegate-tool
+        with:
+          project: .
+          artifact: app/build/outputs/bundle/release/app-release.aab
+          policy: releasegate.toml
+          track: ${{ inputs.track || 'production' }}
+          test-report: |
+            app/build/test-results/testReleaseUnitTest/*.xml
+          # coverage-xml: app/build/reports/jacoco/testReleaseUnitTest/testReleaseUnitTest.xml
+          # mapping: app/build/outputs/mapping/release/mapping.txt
+          release-evidence: release-evidence.json
+          # Optional: latest versionCode already live on the target Play track (RG-ART-016).
+          # Provide it from your Play API lookup step / repository variable; empty skips the rule.
+          last-published-version-code: ${{ vars.PLAY_PUBLISHED_VERSION_CODE }}
+          # Optional Google Play policy evidence (RG-PLAY-002..007): attestations, data_safety,
+          # dex_optimization, vitals, memory_usage. Enable require_* flags in releasegate.toml.
+          # play-policy: play-policy.json
+          format: console
+
+      - name: "Write Markdown and SARIF reports (style 2: direct launcher)"
+        if: always()
+        run: |
+          python3 releasegate-tool/releasegate check \
+            --project . \
+            --policy releasegate.toml \
+            --artifact app/build/outputs/bundle/release/app-release.aab \
+            --track "${{ inputs.track || 'production' }}" \
+            --test-report 'app/build/test-results/testReleaseUnitTest/*.xml' \
+            --release-evidence release-evidence.json \
+            --format markdown --output release-gate.md || true
+          python3 releasegate-tool/releasegate check \
+            --project . \
+            --policy releasegate.toml \
+            --artifact app/build/outputs/bundle/release/app-release.aab \
+            --track "${{ inputs.track || 'production' }}" \
+            --test-report 'app/build/test-results/testReleaseUnitTest/*.xml' \
+            --release-evidence release-evidence.json \
+            --format sarif --output release-gate.sarif || true
+
+      - name: Upload reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: releasegate-reports
+          path: |
+            release-gate.md
+            release-gate.sarif
+          if-no-files-found: ignore
+
+      - name: Upload SARIF to GitHub code scanning
+        if: always() && hashFiles('release-gate.sarif') != ''
+        uses: github/codeql-action/upload-sarif@v3
+        with:
+          sarif_file: release-gate.sarif
+          category: releasegate

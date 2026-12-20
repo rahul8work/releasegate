@@ -1,0 +1,160 @@
+name: "ReleaseGate Android Release Gate"
+description: >-
+  Context-aware Android release gate: evaluates source concept, APK/AAB artifact
+  truth, policy, evidence and waivers, then fails CI with exit code 1 when blocked.
+author: "ReleaseGate contributors"
+branding:
+  icon: "shield"
+  color: "red"
+
+inputs:
+  project:
+    description: "Gradle project root (default: .)"
+    required: false
+    default: "."
+  artifact:
+    description: "APK/AAB path or glob. Repeat by putting one path per line for multiple artifacts."
+    required: false
+    default: ""
+  policy:
+    description: "Policy file (TOML/JSON). Default: auto-discover releasegate.toml in project, else built-in defaults."
+    required: false
+    default: ""
+  no-policy:
+    description: "Set to true to ignore releasegate.toml and use built-in defaults."
+    required: false
+    default: "false"
+  source-only:
+    description: "Set to true to audit project source only and skip all artifact checks."
+    required: false
+    default: "false"
+  track:
+    description: "Override gate.track: internal | alpha | beta | production."
+    required: false
+    default: ""
+  fail-on-warnings:
+    description: "Set to true to treat warning-severity failures as blocking."
+    required: false
+    default: "false"
+  last-published-version-code:
+    description: "Latest versionCode already published on the target Play track. RG-ART-016 fails unless the artifact versionCode is greater."
+    required: false
+    default: ""
+  test-report:
+    description: "JUnit XML path/glob (one per line for multiple). Enables RG-EVD-001."
+    required: false
+    default: ""
+  coverage-xml:
+    description: "JaCoCo XML path/glob (one per line for multiple). Enables RG-EVD-002."
+    required: false
+    default: ""
+  mapping:
+    description: "R8/ProGuard mapping.txt path. Default: auto-discover from build outputs."
+    required: false
+    default: ""
+  release-evidence:
+    description: "Release approval JSON (approver, approved_at, track, artifact_sha256, smoke_tests, rollback_plan)."
+    required: false
+    default: ""
+  play-policy:
+    description: "Google Play policy evidence JSON (attestations, data_safety, dex_optimization, vitals, memory_usage, app_type, has_user_sign_in)."
+    required: false
+    default: ""
+  format:
+    description: "Report format: console | json | markdown | sarif."
+    required: false
+    default: "console"
+  output:
+    description: "Write report to this path instead of stdout (stdout is used when empty or -)."
+    required: false
+    default: "-"
+  verbose:
+    description: "Set to true to show passed/skipped rule details."
+    required: false
+    default: "false"
+  args:
+    description: "Additional space-separated raw arguments appended to `releasegate check`."
+    required: false
+    default: ""
+
+outputs:
+  decision:
+    description: "pass, blocked, or error"
+    value: ${{ steps.gate.outputs.decision }}
+  exit-code:
+    description: "ReleaseGate exit code (0 pass, 1 blocked, 2 error)"
+    value: ${{ steps.gate.outputs.exit-code }}
+
+runs:
+  using: "composite"
+  steps:
+    - id: gate
+      shell: bash
+      env:
+        RG_IN_PROJECT: ${{ inputs.project }}
+        RG_IN_ARTIFACT: ${{ inputs.artifact }}
+        RG_IN_POLICY: ${{ inputs.policy }}
+        RG_IN_NO_POLICY: ${{ inputs.no-policy }}
+        RG_IN_SOURCE_ONLY: ${{ inputs.source-only }}
+        RG_IN_TRACK: ${{ inputs.track }}
+        RG_IN_FAIL_ON_WARNINGS: ${{ inputs.fail-on-warnings }}
+        RG_IN_LAST_PUBLISHED_VERSION_CODE: ${{ inputs.last-published-version-code }}
+        RG_IN_TEST_REPORT: ${{ inputs.test-report }}
+        RG_IN_COVERAGE_XML: ${{ inputs.coverage-xml }}
+        RG_IN_MAPPING: ${{ inputs.mapping }}
+        RG_IN_RELEASE_EVIDENCE: ${{ inputs.release-evidence }}
+        RG_IN_PLAY_POLICY: ${{ inputs.play-policy }}
+        RG_IN_FORMAT: ${{ inputs.format }}
+        RG_IN_OUTPUT: ${{ inputs.output }}
+        RG_IN_VERBOSE: ${{ inputs.verbose }}
+        RG_IN_ARGS: ${{ inputs.args }}
+      run: |
+        set -uo pipefail
+        args=(check)
+        [ -n "$RG_IN_PROJECT" ] && args+=(--project "$RG_IN_PROJECT")
+        [ -n "$RG_IN_POLICY" ] && args+=(--policy "$RG_IN_POLICY")
+        [ "$RG_IN_NO_POLICY" = "true" ] && args+=(--no-policy)
+        [ "$RG_IN_SOURCE_ONLY" = "true" ] && args+=(--source-only)
+        [ -n "$RG_IN_TRACK" ] && args+=(--track "$RG_IN_TRACK")
+        [ "$RG_IN_FAIL_ON_WARNINGS" = "true" ] && args+=(--fail-on-warnings)
+        [ -n "$RG_IN_LAST_PUBLISHED_VERSION_CODE" ] && args+=(--last-published-version-code "$RG_IN_LAST_PUBLISHED_VERSION_CODE")
+        [ -n "$RG_IN_MAPPING" ] && args+=(--mapping "$RG_IN_MAPPING")
+        [ -n "$RG_IN_RELEASE_EVIDENCE" ] && args+=(--release-evidence "$RG_IN_RELEASE_EVIDENCE")
+        [ -n "$RG_IN_PLAY_POLICY" ] && args+=(--play-policy "$RG_IN_PLAY_POLICY")
+        [ -n "$RG_IN_FORMAT" ] && args+=(--format "$RG_IN_FORMAT")
+        [ -n "$RG_IN_OUTPUT" ] && args+=(--output "$RG_IN_OUTPUT")
+        [ "$RG_IN_VERBOSE" = "true" ] && args+=(--verbose)
+
+        add_multiline() {
+          local flag="$1" value="$2" line
+          [ -z "$value" ] && return 0
+          while IFS= read -r line || [ -n "$line" ]; do
+            line="${line%$'\r'}"
+            line="$(printf '%s' "$line" | sed -e 's/^[[:space:]]*//' -e 's/[[:space:]]*$//')"
+            [ -n "$line" ] && args+=("$flag" "$line")
+          done <<< "$value"
+        }
+        add_multiline --artifact "$RG_IN_ARTIFACT"
+        add_multiline --test-report "$RG_IN_TEST_REPORT"
+        add_multiline --coverage-xml "$RG_IN_COVERAGE_XML"
+        if [ -n "$RG_IN_ARGS" ]; then
+          # Intentional word splitting for simple extra flags such as "--no-color".
+          read -r -a extra_args <<< "$RG_IN_ARGS"
+          args+=("${extra_args[@]}")
+        fi
+
+        set +e
+        python3 "$GITHUB_ACTION_PATH/releasegate" "${args[@]}"
+        code=$?
+        set -e
+        if [ "$code" -eq 0 ]; then
+          decision="pass"
+        elif [ "$code" -eq 1 ]; then
+          decision="blocked"
+        else
+          decision="error"
+        fi
+        echo "decision=$decision" >> "$GITHUB_OUTPUT"
+        echo "exit-code=$code" >> "$GITHUB_OUTPUT"
+        echo "ReleaseGate decision: $decision (exit $code)"
+        exit "$code"

@@ -1,0 +1,75 @@
+
+ReleaseGate 1.0.0  ·  BLOCKED  (exit 1)
+──────────────────────────────────────────────────────────────────────────────
+  Project   examples/upstream-sample (Kotlin Android Tempate)
+  Track     production   ·   Policy pack 2026.12   ·   Policy file examples/releasegate-strict.toml
+  Artifact  examples/artifacts/upstream-release-signed.aab  (aab, 8.83 MiB, sha256 fc4c86dff41a…)
+  Waivers   1 configured
+
+Project concept
+  • Project concept: Native Android · Kotlin (minSdk 24, targetSdk 36, compileSdk 37) · 1 app module, 0 library/feature modules.
+  • Detected stack: Jetpack Compose, Hilt, KSP, Retrofit, Kotlinx Serialization, Coil, Navigation, Material 3….
+  • Toolchain: AGP 9.5.1, Kotlin 2.4.21, Gradle wrapper 9.9.0; CI detected in .github/workflows/build_apk.yml.
+  • Release build type in :app: R8/minification disabled, debuggable=false, shrinkResources=false. Unminified release bytecode is easy to inspect and larger than necessary.
+  • No release signingConfig is declared in source; signing is expected from an external CI step (the packaged artifact must still be signed and verified).
+  • Edge-to-edge concept: no edge-to-edge/window-insets handling signals were found in main sources or resource XML; a targetSdk 35+ app will draw content under system bars unless handled elsewhere.
+  • No app-specific baseline profile was found in source; Compose/Flutter startup paths rely only on library profiles.
+  • Test concept: 1 unit test file(s), 1 instrumented test file(s) (JUnit 4, Espresso, Compose UI Test).
+  • Source manifest declares permissions: android.permission.INTERNET, android.permission.ACCESS_NETWORK_STATE, android.permission.POST_NOTIFICATIONS.
+  • Artifact concept — upstream-release-signed.aab: AAB native-android (Jetpack Compose) · 8.8 MiB · 4 native lib(s) across arm64-v8a, armeabi-v7a, x86, x86_64.
+  • Native library concept: all packaged .so files are 16 KB page-size aligned (minimum LOAD p_align 16384).
+  • Performance concept: a baseline profile is packaged in the artifact.
+
+Findings
+  Blocking (9)
+  ✗ RG-EVD-001  Test evidence is provided when required and all tests pass  [blocker]
+      evidence.require_test_report is true, but no JUnit XML report was supplied via --test-report
+      Fix: Run ./gradlew testReleaseUnitTest (and connectedAndroidTest as needed) and pass the XML reports with --test-report '**/build/test-results/**/*.xml', or set evidence.require_test_report=false only with explicit risk acceptance.
+  ✗ RG-EVD-002  Code coverage meets threshold when required  [blocker]
+      evidence.require_coverage is true, but no JaCoCo XML coverage report was supplied via --coverage-xml
+      Fix: Generate a JaCoCo XML report, add tests for uncovered critical paths, pass --coverage-xml path, or set evidence.min_coverage_percent / evidence.require_coverage to match your policy.
+  ✗ RG-EVD-003  R8 mapping is archived when required  [blocker]
+      No R8 mapping.txt supplied or found in build outputs
+      Fix: Pass --mapping app/build/outputs/mapping/release/mapping.txt (or place it where auto-discovery finds it) and persist it with the release artifact, or set evidence.require_mapping=false for non-minified builds.
+  ✗ RG-EVD-004  Release approval is valid and bound to artifact digest  [blocker]
+      Release approval evidence is missing or unreadable: no --release-evidence JSON supplied
+      Fix: Write a release-evidence JSON with schema=1, approver, approved_at (UTC ISO-8601), track, artifact_sha256 (single digest or list) for the audited artifacts, smoke_tests and rollback_plan; pass it with --release-evidence.
+  ✗ RG-PLAY-002  DEX code optimization meets Google Play thresholds when DEX code exceeds the size threshold  [blocker]
+      Uncompressed DEX size 24.36 MiB exceeds the 10 MB threshold for apps and no Play DEX optimization metrics were supplied (dex_optimization in play-policy.json); source release minification is disabled in :app. Minimum 25% coverage is required across applicable metrics; upcoming requirement effective 2027-02-15 (treated as blocking by play_policy.enforce_upcoming=true)
+      Fix: Enable R8 minification/shrinking, then record Play Console App Bundle Explorer metrics (obfuscation_percent, optimization_percent, shrinking_percent >= 25%) in play-policy.json dex_optimization. This is an upcoming Google Play requirement effective 2027-02-15.
+  ✗ RG-PLAY-004  Android vitals bad-behavior thresholds are within Google Play limits  [blocker]
+      play_policy.require_vitals is true, but play-policy.json has no vitals metrics
+      Fix: Inspect Android vitals in Play Console or the Developer Reporting API, fix top crashes/ANRs/wake-lock issues, and pass play-policy.json vitals metrics to the gate (or require them with play_policy.require_vitals).
+  ✗ RG-PLAY-005  Memory usage and bitmap P90 metrics meet Google Play product requirement thresholds  [blocker]
+      play_policy.require_memory_metrics is true, but play-policy.json has no memory_usage observations
+      Fix: Release bitmaps in non-foreground states, avoid leaks/static references, use lifecycle-aware components and profile memory with Perfetto/heap dumps. Record the latest Android vitals P90 memory observations in play-policy.json memory_usage, or require them with play_policy.require_memory_metrics.
+  ✗ RG-PLAY-006  Google Play Developer Policy attestations are present, compliant and fresh  [blocker]
+      play_policy.require_policy_attestations is true, but no play-policy.json was supplied via --play-policy
+      Fix: Review the policy areas at play.google/developer-content-policy, complete the Play Console declarations, and record each area in play-policy.json attestations with compliant=true, owner and reviewed_at. Enable play_policy.require_policy_attestations=true in production to make the evidence mandatory.
+  ✗ RG-PLAY-007  Data safety, privacy policy, ads and account-deletion declarations are complete and consistent  [blocker]
+      play_policy.require_data_safety is true, but no play-policy.json with data_safety declarations was supplied
+      Fix: Complete the Data safety form in Play Console, declare whether the app contains ads consistently with its ad SDKs, host an HTTPS privacy policy URL, and for apps with user accounts provide an in-app deletion path plus a public web deletion URL. Record these in play-policy.json data_safety.
+
+  Warnings — non-blocking (2)
+  ! RG-SEC-003  No placeholder or development hosts in artifact  [warning]
+      1 placeholder/development match(es) for patterns [localhost] in 1 source(s): base/dex/classes2.dex
+  ! RG-SRC-001  Release build type enables R8 minification  [warning]
+      Release build type has minification disabled (isMinifyEnabled/minifyEnabled = false) in :app
+
+  Advisory (1)
+  i RG-SRC-006  Baseline profile is configured  [info]
+      No app-specific baseline-profile file, plugin or module was found in source (Jetpack Compose app: startup journeys benefit most)
+
+  Waived (1)
+  ≈ RG-SRC-011  Edge-to-edge and window-insets handling detected for modern targetSdk  [blocker]
+      No edge-to-edge/window-insets handling signals found in main sources/resources for source targetSdk 36: scanned 17 Kotlin/Java file(s), 0 layout XML and 3 values XML; Android 15+ draws the app under system bars, so content may overlap status/navigation bars
+      WAIVED by release-captain@example.com until 2027-06-30: Demo waiver: upstream sample predates edge-to-edge/WindowInsets migration; tracked upstream
+
+  Passed: RG-PRJ-001, RG-PRJ-002, RG-PRJ-003, RG-SRC-002, RG-SRC-003, RG-SRC-004, RG-SRC-005, RG-SRC-008, RG-SRC-009, RG-SRC-010, RG-ART-001, RG-ART-002, RG-ART-003, RG-ART-004, RG-ART-005, RG-ART-006, RG-ART-008, RG-ART-011, RG-ART-012, RG-ART-013, RG-ART-014, RG-ART-015, RG-MAN-001, RG-MAN-002, RG-MAN-003, RG-MAN-004, RG-MAN-005, RG-MAN-006, RG-MAN-010, RG-MAN-011, RG-MAN-012, RG-SEC-001, RG-SEC-002, RG-PLAY-001, RG-DRF-001, RG-DRF-002, RG-DRF-003, RG-DRF-004, RG-EVD-006  (39)
+  Skipped: RG-SRC-007, RG-ART-007, RG-ART-010, RG-ART-016, RG-MAN-007, RG-MAN-008, RG-MAN-009, RG-SEC-004, RG-ART-009, RG-EVD-005, RG-PLAY-003  (11)
+  Use --verbose to list passed/skipped details.
+
+──────────────────────────────────────────────────────────────────────────────
+  Summary  39 passed · 12 failed · 11 skipped · 1 waived  |  63 rules evaluated (0 disabled)
+  Failed by severity  blockers: 9 · warnings: 2 · advisory: 1  |  fail_on_warnings: false
+  Decision: BLOCKED — 9 blocker-severity finding(s); Blocking rules: RG-PLAY-002, RG-PLAY-007, RG-EVD-001, RG-EVD-002, RG-EVD-003, RG-EVD-004, RG-PLAY-004, RG-PLAY-005, RG-PLAY-006

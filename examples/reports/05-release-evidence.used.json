@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "approver": "release-captain@example.com",
+  "approved_at": "2026-12-20T10:34:35Z",
+  "track": "production",
+  "artifact_sha256": [
+    "fc4c86dff41a1475b20cb2ce37f4975c08934e74d0573aae5d8986980f815e87"
+  ],
+  "ticket": "REL-2026-0042",
+  "smoke_tests": {
+    "passed": true,
+    "performed_at": "2026-12-20T09:34:35Z",
+    "by": "qa-oncall@example.com",
+    "notes": "Cold start, list load and crash-free smoke on emulator and physical device."
+  },
+  "rollback_plan": "Halt staged rollout in Play Console, keep previous versionCode on the production track, and disable the new remote feature flag via kill switch."
+}

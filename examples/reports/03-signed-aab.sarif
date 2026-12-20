@@ -1,0 +1,360 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "ReleaseGate",
+          "version": "1.0.0",
+          "semanticVersion": "1.0.0",
+          "informationUri": "https://github.com/your-org/releasegate",
+          "rules": [
+            {
+              "id": "RG-PLAY-002",
+              "name": "DEXcodeoptimizationmeetsGooglePlaythresholdswhenDEXcodeexceedsthesizethreshold",
+              "shortDescription": {
+                "text": "DEX code optimization meets Google Play thresholds when DEX code exceeds the size threshold"
+              },
+              "fullDescription": {
+                "text": "Apps with uncompressed DEX code above play_policy.dex_threshold_mb_app (default 10 MB) or games above dex_threshold_mb_game (default 50 MB) must achieve >= dex_min_metric_percent (default 25%) coverage across applicable obfuscation, optimization and shrinking metrics recorded in play-policy.json dex_optimization. Starting 2027-02-15 (Google Play Product Requirements), apps with more than 10 MB DEX code and games with more than 50 MB DEX code must meet a minimum 25% coverage across applicable optimization/shrinking/obfuscation metrics. Unoptimized DEX inflates installs and memory usage and can affect visibility and publishing capabilities."
+              },
+              "help": {
+                "text": "Enable R8 minification and resource shrinking, remove keep rules that block optimization, then verify DEX metrics in Play Console App Bundle Explorer and record obfuscation_percent, optimization_percent and shrinking_percent (>= 25% each for available metrics) in play-policy.json dex_optimization. (Category: Google Play policy; policy keys: play_policy.dex_threshold_mb_app, play_policy.dex_threshold_mb_game, play_policy.dex_min_metric_percent, play_policy.enforce_upcoming, play_policy.app_type)",
+                "markdown": "**Why it matters:** Starting 2027-02-15 (Google Play Product Requirements), apps with more than 10 MB DEX code and games with more than 50 MB DEX code must meet a minimum 25% coverage across applicable optimization/shrinking/obfuscation metrics. Unoptimized DEX inflates installs and memory usage and can affect visibility and publishing capabilities.\n\n**Remediation:** Enable R8 minification and resource shrinking, remove keep rules that block optimization, then verify DEX metrics in Play Console App Bundle Explorer and record obfuscation_percent, optimization_percent and shrinking_percent (>= 25% each for available metrics) in play-policy.json dex_optimization."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "category": "play-policy",
+                "defaultSeverity": "blocker",
+                "appliesTo": "artifact"
+              }
+            },
+            {
+              "id": "RG-SEC-003",
+              "name": "Noplaceholderordevelopmenthostsinartifact",
+              "shortDescription": {
+                "text": "No placeholder or development hosts in artifact"
+              },
+              "fullDescription": {
+                "text": "Artifact strings, resources, text assets and manifest values do not contain configured placeholder/dev hosts or keys (security.placeholder_patterns). Placeholder hosts such as localhost, 10.0.2.2, example.com or your-api-key in a release indicate staging configuration shipped to production."
+              },
+              "help": {
+                "text": "Replace placeholder values with the production configuration, inject environment values at build time from CI secrets, or narrow security.placeholder_patterns for intentional matches. (Category: Security; policy keys: security.placeholder_patterns)",
+                "markdown": "**Why it matters:** Placeholder hosts such as localhost, 10.0.2.2, example.com or your-api-key in a release indicate staging configuration shipped to production.\n\n**Remediation:** Replace placeholder values with the production configuration, inject environment values at build time from CI secrets, or narrow security.placeholder_patterns for intentional matches."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "category": "security",
+                "defaultSeverity": "warning",
+                "appliesTo": "artifact"
+              }
+            },
+            {
+              "id": "RG-SRC-001",
+              "name": "ReleasebuildtypeenablesR8minification",
+              "shortDescription": {
+                "text": "Release build type enables R8 minification"
+              },
+              "fullDescription": {
+                "text": "The release build type sets minifyEnabled/isMinifyEnabled to true. Without R8, release bytecode ships unoptimized and largely unobfuscated, increasing size and making reverse engineering and tampering easier."
+              },
+              "help": {
+                "text": "Set isMinifyEnabled = true (Kotlin DSL) or minifyEnabled true (Groovy) on the release build type, add proguard-rules.pro for reflection-heavy libraries and archive the generated mapping.txt. (Category: Source; policy keys: evidence.require_mapping)",
+                "markdown": "**Why it matters:** Without R8, release bytecode ships unoptimized and largely unobfuscated, increasing size and making reverse engineering and tampering easier.\n\n**Remediation:** Set isMinifyEnabled = true (Kotlin DSL) or minifyEnabled true (Groovy) on the release build type, add proguard-rules.pro for reflection-heavy libraries and archive the generated mapping.txt."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "category": "source",
+                "defaultSeverity": "warning",
+                "appliesTo": "source"
+              }
+            },
+            {
+              "id": "RG-SRC-006",
+              "name": "Baselineprofileisconfigured",
+              "shortDescription": {
+                "text": "Baseline profile is configured"
+              },
+              "fullDescription": {
+                "text": "The project contains a baseline-prof.txt or applies the baseline-profile plugin/module. Baseline profiles let ART AOT-compile hot startup paths. Compose and large apps benefit the most. When no app-specific profile exists only library profiles are packaged, which is advisory."
+              },
+              "help": {
+                "text": "Add app/src/main/baseline-prof.txt (generated with the androidx.baselineprofile plugin and a macrobenchmark module) and verify RG-ART-013 shows the profile packaged in the artifact. (Category: Performance; policy keys: none)",
+                "markdown": "**Why it matters:** Baseline profiles let ART AOT-compile hot startup paths. Compose and large apps benefit the most. When no app-specific profile exists only library profiles are packaged, which is advisory.\n\n**Remediation:** Add app/src/main/baseline-prof.txt (generated with the androidx.baselineprofile plugin and a macrobenchmark module) and verify RG-ART-013 shows the profile packaged in the artifact."
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "category": "performance",
+                "defaultSeverity": "info",
+                "appliesTo": "source"
+              }
+            },
+            {
+              "id": "RG-SRC-011",
+              "name": "Edge-to-edgeandwindow-insetshandlingdetectedformoderntargetSdk",
+              "shortDescription": {
+                "text": "Edge-to-edge and window-insets handling detected for modern targetSdk"
+              },
+              "fullDescription": {
+                "text": "Native Android apps targeting SDK 35+ contain at least one edge-to-edge/WindowInsets handling signal in main sources, layouts or release themes. Apps targeting Android 15+ draw edge-to-edge by default; content overlaps status/navigation bars and display cutouts unless insets are consumed. Absence of any common insets signal (enableEdgeToEdge, WindowInsets/WindowInsetsCompat, setOnApplyWindowInsetsListener, Compose insets helpers/Scaffold, fitsSystemWindows) strongly indicates the UI has not been adapted."
+              },
+              "help": {
+                "text": "Adopt edge-to-edge handling: call enableEdgeToEdge() and apply WindowInsetsCompat insets in Views, or use Modifier.systemBarsPadding()/safeDrawingPadding()/Scaffold contentWindowInsets in Compose. Test gesture and 3-button navigation on Android 15+ devices. Cross-platform apps (Flutter/React Native/Capacitor) are skipped because the framework/plugins own inset handling. (Category: UI / Edge-to-edge; policy keys: android.min_target_sdk)",
+                "markdown": "**Why it matters:** Apps targeting Android 15+ draw edge-to-edge by default; content overlaps status/navigation bars and display cutouts unless insets are consumed. Absence of any common insets signal (enableEdgeToEdge, WindowInsets/WindowInsetsCompat, setOnApplyWindowInsetsListener, Compose insets helpers/Scaffold, fitsSystemWindows) strongly indicates the UI has not been adapted.\n\n**Remediation:** Adopt edge-to-edge handling: call enableEdgeToEdge() and apply WindowInsetsCompat insets in Views, or use Modifier.systemBarsPadding()/safeDrawingPadding()/Scaffold contentWindowInsets in Compose. Test gesture and 3-button navigation on Android 15+ devices. Cross-platform apps (Flutter/React Native/Capacitor) are skipped because the framework/plugins own inset handling."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "category": "ui",
+                "defaultSeverity": "blocker",
+                "appliesTo": "source"
+              }
+            }
+          ]
+        }
+      },
+      "automationDetails": {
+        "id": "releasegate/production"
+      },
+      "invocations": [
+        {
+          "executionSuccessful": true,
+          "exitCode": 0,
+          "properties": {
+            "decision": "pass"
+          }
+        }
+      ],
+      "properties": {
+        "decision": "pass",
+        "track": "production",
+        "policyPackVersion": "2026.12",
+        "summary": {
+          "total": 63,
+          "passed": 39,
+          "failed": 4,
+          "skipped": 19,
+          "waived": 1,
+          "blocking": 0,
+          "blockers": 0,
+          "warnings": 3,
+          "info": 1,
+          "rules_evaluated": 63,
+          "rules_disabled": 0,
+          "fail_on_warnings": false
+        },
+        "reasons": [
+          "No blocking findings",
+          "3 warning-severity finding(s) are non-blocking (fail_on_warnings is false)",
+          "1 advisory finding(s)"
+        ]
+      },
+      "results": [
+        {
+          "ruleId": "RG-PLAY-002",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "[upstream-release-signed.aab] Uncompressed DEX size 24.36 MiB exceeds the 10 MB threshold for apps and no Play DEX optimization metrics were supplied (dex_optimization in play-policy.json); source release minification is disabled in :app. Minimum 25% coverage is required across applicable metrics; upcoming requirement effective 2027-02-15 (warning severity until then; set play_policy.enforce_upcoming=true to block early)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/artifacts/upstream-release-signed.aab"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ],
+          "properties": {
+            "status": "FAIL",
+            "blocking": false,
+            "severity": "warning",
+            "category": "play-policy",
+            "artifact": "examples/artifacts/upstream-release-signed.aab",
+            "artifactSha256": "fc4c86dff41a1475b20cb2ce37f4975c08934e74d0573aae5d8986980f815e87",
+            "observed": {
+              "dex_size_mb": 24.36,
+              "dex_bytes": 25548144,
+              "metrics": null,
+              "source_minify": [
+                {
+                  "module": ":app",
+                  "minify": false,
+                  "resolved": true
+                }
+              ]
+            },
+            "expected": "uncompressed DEX <= 10 MB or >= 25% for obfuscation/optimization/shrinking metrics in play-policy.json",
+            "remediation": "Enable R8 minification/shrinking, then record Play Console App Bundle Explorer metrics (obfuscation_percent, optimization_percent, shrinking_percent >= 25%) in play-policy.json dex_optimization. This is an upcoming Google Play requirement effective 2027-02-15."
+          }
+        },
+        {
+          "ruleId": "RG-SEC-003",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "[upstream-release-signed.aab] 1 placeholder/development match(es) for patterns [localhost] in 1 source(s): base/dex/classes2.dex"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/artifacts/upstream-release-signed.aab"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ],
+          "properties": {
+            "status": "FAIL",
+            "blocking": false,
+            "severity": "warning",
+            "category": "security",
+            "artifact": "examples/artifacts/upstream-release-signed.aab",
+            "artifactSha256": "fc4c86dff41a1475b20cb2ce37f4975c08934e74d0573aae5d8986980f815e87",
+            "observed": {
+              "patterns": [
+                "localhost"
+              ],
+              "matches": [
+                {
+                  "pattern": "localhost",
+                  "source": "base/dex/classes2.dex",
+                  "occurrences": 1
+                }
+              ]
+            },
+            "expected": "no placeholder/dev hosts or values in release artifact",
+            "remediation": "Replace placeholder values with the production configuration, inject environment values at build time from CI secrets, or narrow security.placeholder_patterns for intentional matches."
+          }
+        },
+        {
+          "ruleId": "RG-SRC-001",
+          "ruleIndex": 2,
+          "level": "warning",
+          "message": {
+            "text": "Release build type has minification disabled (isMinifyEnabled/minifyEnabled = false) in :app"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "app/build.gradle.kts"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ],
+          "properties": {
+            "status": "FAIL",
+            "blocking": false,
+            "severity": "warning",
+            "category": "source",
+            "artifact": null,
+            "artifactSha256": null,
+            "observed": {
+              "minify_enabled": false,
+              "modules": [
+                ":app"
+              ]
+            },
+            "expected": {
+              "minify_enabled": true
+            },
+            "remediation": "Set isMinifyEnabled = true (Kotlin DSL) or minifyEnabled true (Groovy) on the release build type, add proguard-rules.pro for reflection-heavy libraries and archive the generated mapping.txt."
+          }
+        },
+        {
+          "ruleId": "RG-SRC-006",
+          "ruleIndex": 3,
+          "level": "note",
+          "message": {
+            "text": "No app-specific baseline-profile file, plugin or module was found in source (Jetpack Compose app: startup journeys benefit most)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/upstream-sample"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ],
+          "properties": {
+            "status": "FAIL",
+            "blocking": false,
+            "severity": "info",
+            "category": "performance",
+            "artifact": null,
+            "artifactSha256": null,
+            "observed": null,
+            "expected": "src/main/baseline-prof.txt, androidx.baselineprofile plugin or a macrobenchmark/baselineprofile module",
+            "remediation": "Compose apps benefit most from baseline profiles: add the androidx.baselineprofile plugin, a macrobenchmark module and generate app/src/main/baseline-prof.txt for startup journeys."
+          }
+        },
+        {
+          "ruleId": "RG-SRC-011",
+          "ruleIndex": 4,
+          "level": "error",
+          "message": {
+            "text": "No edge-to-edge/window-insets handling signals found in main sources/resources for source targetSdk 36: scanned 17 Kotlin/Java file(s), 0 layout XML and 3 values XML; Android 15+ draws the app under system bars, so content may overlap status/navigation bars"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "app/build.gradle.kts"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ],
+          "properties": {
+            "status": "WAIVED",
+            "blocking": false,
+            "severity": "blocker",
+            "category": "ui",
+            "artifact": null,
+            "artifactSha256": null,
+            "observed": {
+              "signals": [],
+              "target_sdk": 36
+            },
+            "expected": "at least one insets handling signal such as enableEdgeToEdge(), WindowInsetsCompat/setOnApplyWindowInsetsListener, Compose WindowInsets/Scaffold/systemBarsPadding, or fitsSystemWindows",
+            "remediation": "Adopt edge-to-edge handling: call enableEdgeToEdge() and apply WindowInsetsCompat insets in Views, or use Modifier.systemBarsPadding()/safeDrawingPadding()/Scaffold contentWindowInsets in Compose. Test gesture and 3-button navigation on Android 15+ devices. Cross-platform apps (Flutter/React Native/Capacitor) are skipped because the framework/plugins own inset handling."
+          },
+          "suppressions": [
+            {
+              "kind": "external",
+              "status": "accepted",
+              "justification": "Waived by release-captain@example.com until 2027-06-30: Demo waiver: upstream sample predates edge-to-edge/WindowInsets migration; tracked upstream"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

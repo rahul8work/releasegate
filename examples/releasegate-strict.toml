@@ -1,0 +1,50 @@
+# ReleaseGate strict production policy used by scripts/demo.sh.
+# Requires test, coverage, R8-mapping and release-approval evidence in addition
+# to all artifact and source checks.
+
+schema = 1
+policy_pack_version = "2026.12"
+
+[gate]
+track = "production"
+fail_on_warnings = false
+require_artifact = true
+require_project = false
+play_aab_only = true
+
+[android]
+min_target_sdk = 36
+min_supported_sdk = 23
+allowed_application_ids = ["com.debk007.template"]
+allowed_signing_digests = ["6680b36e3a4a78942cd0e3f872b43b3866c8b6d2ac4cfc5f94ed90f53bca7f0f"]
+require_16kb_alignment = true
+
+[evidence]
+require_test_report = true
+require_coverage = true
+min_coverage_percent = 80.0
+require_mapping = true
+require_release_approval = true
+approval_max_age_hours = 72
+
+[rules]
+# Example override: raise R8 minification from advisory warning to a blocker if your org requires it.
+# "RG-SRC-001" = "blocker"
+
+# Same time-boxed risk acceptance as examples/releasegate.toml for the upstream demo artifact.
+[[waivers]]
+rule = "RG-SRC-011"
+reason = "Demo waiver: upstream sample predates edge-to-edge/WindowInsets migration; tracked upstream"
+owner = "release-captain@example.com"
+expires = "2027-06-30"
+
+# Google Play policy pack: require attestations, Data safety declarations, Android vitals
+# and memory metrics, and treat upcoming requirements (DEX optimization, memory, Zero-Tap
+# Sign-In) as blockers. Demo evidence: examples/evidence/play-policy.json (--play-policy).
+[play_policy]
+enforce_upcoming = true
+app_type = "app"
+require_policy_attestations = true
+require_data_safety = true
+require_vitals = true
+require_memory_metrics = true
